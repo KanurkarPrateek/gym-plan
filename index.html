@@ -162,6 +162,8 @@ section{display:none} section.on{display:block}
 .gopt input{width:22px;height:22px;flex:0 0 auto;margin-top:1px}
 .gflash{animation:gflash .6s 2}
 @keyframes gflash{50%{background:var(--ok-soft)}}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.updbtn{margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;cursor:pointer}
 a.vid{font-size:13px;color:var(--accent);text-decoration:none;font-weight:600}
 .more{margin-top:8px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .more summary{cursor:pointer;font-weight:600;color:var(--accent)}
@@ -199,7 +201,8 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
 <header>
   <h1>V-Taper Plan</h1>
   <div class="sub">64 kg · 5'7" · 6:30 AM · 5 days/week · low-injury-risk · 12-week block</div>
-  <button class="streakpill" id="streakPill" title="Open streak">🔥 0-day streak</button>
+  <div class="hrow"><button class="streakpill" id="streakPill" title="Open streak">🔥 0-day streak</button>
+  <button class="updbtn" id="updBtn" title="Get the latest version">⟳ Update app</button></div>
 </header>
 <div class="installtip" id="installTip" hidden>
   <b>📲 Add V-Taper to your Home Screen:</b> tap <b>Share</b> <span class="shareico">⬆</span> at the bottom of Safari → <b>Add to Home Screen</b> → <b>Add</b>. Then always open it from the icon.
@@ -389,7 +392,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   </div>
   <div id="gBody"></div>
 </div>
-<footer>Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-11-15c</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
@@ -699,6 +702,18 @@ document.getElementById("bkLoad").onclick=()=>{const txt=prompt("Paste your back
     S=o;S._start=S._start||Object.keys(S._log||{}).sort()[0]||todayS;S._log=S._log||{};S._ticks=S._ticks||{};S._body=S._body||[];save();renderStreak();renderDay();renderReview();toast("Backup restored ✅");}
   catch(e){toast("That doesn't look like a valid backup")}};
 document.getElementById("streakPill").onclick=()=>{goTab("streak");renderStreak();window.scrollTo(0,0)};
+
+// ---- update button (home-screen apps on iPhone have no refresh) ----
+document.getElementById("updBtn").onclick=async()=>{
+  const b=document.getElementById("updBtn"); b.textContent="⟳ Checking…"; b.disabled=true;
+  try{
+    const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}); const html=await r.text();
+    const m=html.match(/id="appVer">Version ([^<]+)</), now=document.getElementById("appVer").textContent.replace("Version ","");
+    await fetch(location.pathname,{cache:"reload"}).catch(()=>{});
+    if(m&&m[1]!==now){toast("New version found. Updating…");setTimeout(()=>location.reload(),700)}
+    else{toast("You're on the latest version ✅");b.textContent="⟳ Update app";b.disabled=false}
+  }catch(e){toast("No internet. Try again at home.");b.textContent="⟳ Update app";b.disabled=false}
+};
 
 // ---- gym mode ----
 const REST90=new Set("chestpress incdb legpress widepd cablerow underpd arnold goblet legcurl revlunge bbshrug onerow rdl dbbench machpress".split(" "));
