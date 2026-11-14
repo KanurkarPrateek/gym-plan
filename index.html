@@ -124,6 +124,44 @@ section{display:none} section.on{display:block}
 @media (max-width:900px){.installtip{margin:8px 16px 0}}
 .installtip button{position:absolute;right:6px;top:6px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer}
 .shareico{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 4px;font-size:11px}
+.gymstart{display:block;width:100%;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:800;font-size:18px;padding:14px;border-radius:14px;margin:12px 0 0;cursor:pointer}
+.gymstart small{display:block;font-weight:500;font-size:12px;opacity:.9}
+.gym{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.gtop{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--bg);z-index:2;max-width:640px;margin:0 auto}
+.gtop button{border:0;background:var(--card);color:var(--ink);font-size:18px;width:40px;height:40px;border-radius:10px;cursor:pointer;flex:0 0 auto}
+.gprog{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.gprog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+#gCount{font-size:13px;color:var(--muted);min-width:44px;text-align:right}
+#gBody{max-width:640px;margin:0 auto;padding:0 16px 24px;text-align:center}
+.gimg{background:#fff;border-radius:16px;overflow:hidden;aspect-ratio:1;max-height:42vh;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.gimg img{width:100%;height:100%;object-fit:contain}
+.glabel{font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;min-height:16px}
+#gBody h2{margin:4px 0;font-size:24px;line-height:1.2}
+.gset{font-size:18px;margin:4px 0 10px}
+.gset b{font-size:26px;display:block}
+.gbtn{display:block;width:100%;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:800;font-size:22px;padding:18px;border-radius:16px;cursor:pointer;margin:10px 0}
+.gbtn.ok{background:var(--ok)}
+.gnav{display:flex;gap:8px}
+.gnav button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:12px;border-radius:12px;cursor:pointer}
+.gcues{text-align:left;font-size:14px;background:var(--card);border-radius:12px;padding:8px 12px;margin:8px 0}
+.gcues summary{cursor:pointer;font-weight:700}
+.ring{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:8px auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:var(--line)} .ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring.easy .fg{stroke:var(--ok)}
+.ring .tt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .tt b{font-size:56px;font-variant-numeric:tabular-nums;line-height:1}
+.ring .tt span{font-size:14px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.gadj{display:flex;gap:8px;justify-content:center}
+.gadj button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:10px 16px;border-radius:12px;cursor:pointer}
+.gnext{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border-radius:14px;padding:10px;margin-top:14px}
+.gnext .gimg{width:72px;height:72px;margin:0;border-radius:10px;flex:0 0 auto}
+.gnext small{color:var(--muted)}
+.gopt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--card);border-radius:12px;padding:12px;margin:8px 0;font-size:15px}
+.gopt input{width:22px;height:22px;flex:0 0 auto;margin-top:1px}
+.gflash{animation:gflash .6s 2}
+@keyframes gflash{50%{background:var(--ok-soft)}}
 a.vid{font-size:13px;color:var(--accent);text-decoration:none;font-weight:600}
 .more{margin-top:8px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .more summary{cursor:pointer;font-weight:600;color:var(--accent)}
@@ -342,6 +380,15 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   </div>
 </section>
 </main>
+<div class="gym" id="gym" hidden>
+  <div class="gtop">
+    <button id="gExit" aria-label="Exit gym mode">✕</button>
+    <div class="gprog"><i id="gBar"></i></div>
+    <span id="gCount"></span>
+    <button id="gSound" aria-label="Sound on/off">🔔</button>
+  </div>
+  <div id="gBody"></div>
+</div>
 <footer>Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
@@ -501,6 +548,7 @@ function renderDay(){
   if(D.rest){
     dayEl.innerHTML=h+`<div class="box">${D.rest}</div>`+(D.d==="Sun"?`<div class="logbar ok">😴 Rest day: your streak is safe. Recover well.</div>`:logBar(vd,future));
     bindLog(vd);return}
+  if(!future)h+=`<button class="gymstart" id="gymStart">▶ Start Gym mode<small>one exercise at a time · rest timer · auto-logs your streak</small></button>`;
   h+=`<div class="box"><b>Warm-up 5–7 min:</b> 3 min cycle → arm circles, leg swings → 2 light sets of the first exercise.</div>`;
   let n=0;
   D.items.forEach((it,idx)=>{
@@ -536,6 +584,7 @@ function renderDay(){
   h+=logBar(vd,future);
   dayEl.innerHTML=h;
   bindLog(vd);
+  {const g=document.getElementById("gymStart"); if(g)g.onclick=()=>gymOpen(cur);}
   dayEl.querySelectorAll(".ex").forEach(card=>{
     const k=card.dataset.k;
     const pics=card.querySelector(".pics"), mode=pics.querySelector(".mode"), gif=pics.querySelector(".gif");
@@ -650,6 +699,172 @@ document.getElementById("bkLoad").onclick=()=>{const txt=prompt("Paste your back
     S=o;S._start=S._start||Object.keys(S._log||{}).sort()[0]||todayS;S._log=S._log||{};S._ticks=S._ticks||{};S._body=S._body||[];save();renderStreak();renderDay();renderReview();toast("Backup restored ✅");}
   catch(e){toast("That doesn't look like a valid backup")}};
 document.getElementById("streakPill").onclick=()=>{goTab("streak");renderStreak();window.scrollTo(0,0)};
+
+// ---- gym mode ----
+const REST90=new Set("chestpress incdb legpress widepd cablerow underpd arnold goblet legcurl revlunge bbshrug onerow rdl dbbench machpress".split(" "));
+const REST45=new Set("crunch tuck bikecrunch deadbug sideplank plank woodchop wristup wristdown kneeraise".split(" "));
+const restFor=id=>REST90.has(id)?90:REST45.has(id)?45:60;
+function parseSets(s){
+  let m=s.match(/^(\d+)\s*×\s*(.*)$/);
+  if(m){const n=+m[1], r=m[2].trim(), h=r.match(/^(\d+)(?:–\d+)?\s*s\b/);
+    if(h){const side=/side/.test(r);return {n,reps:r,hold:+h[1]*(side?2:1),switchAt:side?+h[1]:0};}
+    return {n,reps:r};}
+  m=s.match(/^×\s*(.*)$/); if(m)return {n:1,reps:m[1]};
+  m=s.match(/^(\d+)\s*rounds?:\s*(\d+)\s*s[^+]*\+\s*(\d+)\s*s/); if(m)return {interval:{rounds:+m[1],on:+m[2],off:+m[3]},reps:s};
+  m=s.match(/^(\d+)\s*min/); if(m)return {timer:+m[1]*60,reps:s};
+  return {n:1,reps:s};
+}
+function buildSteps(D,two){
+  const steps=[], items=D.items; let group=null;
+  for(let i=0;i<items.length;i++){
+    const it=items[i];
+    if(!Array.isArray(it)){group=it.label;continue}
+    const sup=/superset/i.test(group||""), rm=(group||"").match(/^(\d+)\s*rounds/i);
+    if(sup||rm){
+      const block=[]; let j=i; while(j<items.length&&Array.isArray(items[j])){block.push([items[j],j]);j++}
+      let R=rm?+rm[1]:Math.max(...block.map(([b])=>parseSets(b[1]).n||1)); if(two&&!rm)R=Math.min(R,2);
+      for(let r=1;r<=R;r++)block.forEach(([b,idx],bi)=>{const p=parseSets(b[1]), last=bi===block.length-1;
+        steps.push({id:b[0],idx,reps:p.reps,hold:p.hold,switchAt:p.switchAt,set:r,of:R,
+          group:rm?`Circuit · round ${r} of ${R}`:`Superset · round ${r} of ${R}`,
+          rest:last?(r===R?(rm?90:60):(rm?90:75)):(rm?30:0),lastOfEx:r===R});});
+      i=j-1; group=null; continue;
+    }
+    const p=parseSets(it[1]);
+    if(p.timer||p.interval){steps.push({id:it[0],idx:i,reps:p.reps,timer:p.timer,interval:p.interval,group,set:1,of:1,rest:0,lastOfEx:true});continue}
+    const n=two?Math.min(p.n,2):p.n;
+    for(let s=1;s<=n;s++)steps.push({id:it[0],idx:i,reps:s<n?p.reps.replace(/\s*\(last set[^)]*\)/,""):p.reps.replace(/\(last set: /,"(LAST SET: "),hold:p.hold,switchAt:p.switchAt,set:s,of:n,group,rest:restFor(it[0]),lastOfEx:s===n});
+  }
+  if(steps.length)steps[steps.length-1].rest=0;
+  return steps;
+}
+// sound + screen
+let actx=null;
+function unlockAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){}}
+function beep(f=880,d=.15,when=0){if(S._mute||!actx)return;try{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type="sine";
+  const t0=actx.currentTime+when;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.4,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+d);
+  o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+d+.05)}catch(e){}}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+let wake=null;
+async function keepAwake(){try{if("wakeLock" in navigator&&!wake){wake=await navigator.wakeLock.request("screen");wake.addEventListener("release",()=>wake=null)}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&G)keepAwake()});
+// timer
+let T=null;
+function startTimer(sec,label,onEnd,opts={}){T={total:sec,endAt:Date.now()+sec*1000,label,onEnd,last:null,...opts};tickTimer()}
+function tickTimer(){
+  if(!T)return; const el=document.getElementById("ringFg"), tx=document.getElementById("ringTx");
+  const rem=T.paused?T.remain:Math.max(0,(T.endAt-Date.now())/1000), secs=Math.ceil(rem);
+  if(el){const C=2*Math.PI*90;el.style.strokeDasharray=C;el.style.strokeDashoffset=C*(1-rem/T.total)}
+  if(tx)tx.textContent=`${Math.floor(secs/60)}:${pad(secs%60)}`;
+  if(T.paused)return;
+  if(secs!==T.last){T.last=secs;
+    if(secs<=3&&secs>0)beep(660,.09);
+    if(T.switchAt&&T.total-secs===T.switchAt){beep(988,.2);buzz(200);const s=document.getElementById("ringLbl");if(s)s.textContent="Switch sides!";}}
+  if(rem<=0){const f=T.onEnd;T=null;beep(988,.18);beep(988,.18,.25);beep(1319,.35,.5);buzz([200,100,200]);f()}
+}
+setInterval(tickTimer,250);
+// state
+let G=null;
+const gEl=id=>document.getElementById(id);
+function visual(id){const e=E[id];return e.anim?e.anim:GIFS.has(id)?`<img src="gif/${id}.gif" alt="">`:`<img src="img/${e.img}_0.jpg" alt="">`}
+function ring(label,cls=""){return `<div class="ring ${cls}"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="90"/><circle class="fg" id="ringFg" cx="100" cy="100" r="90"/></svg><div class="tt"><b id="ringTx">0:00</b><span id="ringLbl">${label}</span></div></div>`}
+function gymOpen(di){
+  unlockAudio();
+  const D=DAYS[di], vd=viewDate(di);
+  const sinceStart=(new Date(todayS)-new Date(S._start||todayS))/864e5;
+  const resume=S._gym&&S._gym.vd===vd&&S._gym.di===di&&S._gym.i>0?S._gym:null;
+  G={di,D,vd,steps:[],i:0,phase:"start",t0:Date.now(),two:sinceStart<14,resume};
+  gEl("gym").hidden=false; document.body.style.overflow="hidden"; keepAwake(); gymRender();
+}
+function gymBegin(fromResume){
+  if(fromResume){G.two=G.resume.two;G.steps=buildSteps(G.D,G.two);G.i=Math.min(G.resume.i,G.steps.length-1);G.t0=G.resume.t0||Date.now()}
+  else{G.steps=buildSteps(G.D,G.two);G.i=0;G.t0=Date.now()}
+  G.phase="work"; gymSave(); gymRender();
+}
+function gymSave(){S._gym={vd:G.vd,di:G.di,i:G.i,two:G.two,t0:G.t0};save()}
+function gymClose(){T=null;G=null;gEl("gym").hidden=true;document.body.style.overflow="";try{wake&&wake.release()}catch(e){}renderDay();renderStreak()}
+function tickExercise(st){const k=`${G.D.d}:${st.idx}`,Tk=S._ticks[G.vd]=S._ticks[G.vd]||{};Tk[k]=1;save()}
+function gymDone(){ // current step finished
+  const st=G.steps[G.i]; if(st.lastOfEx)tickExercise(st);
+  if(G.i>=G.steps.length-1){gymFinish();return}
+  if(st.rest>0){G.phase="rest";gymRender();startTimer(st.rest,"Rest",()=>gymNext())}
+  else gymNext();
+}
+function gymNext(){T=null;G.i++;G.phase="work";gymSave();gymRender();const b=gEl("gBody");b.classList.remove("gflash");void b.offsetWidth;b.classList.add("gflash")}
+function gymFinish(){
+  T=null; S._log[G.vd]=1; delete S._gym; save();
+  const mins=Math.round((Date.now()-G.t0)/60000), sets=G.steps.filter(s=>!s.timer&&!s.interval).length;
+  G.phase="finish"; G.summary={mins,sets}; gymRender(); beep(784,.15);beep(988,.15,.18);beep(1319,.4,.36);
+}
+function gymRender(){
+  const b=gEl("gBody"), n=G.steps.length;
+  gEl("gBar").style.width=n?`${Math.round((G.phase==="finish"?n:G.i)/n*100)}%`:"0";
+  gEl("gCount").textContent=n&&G.phase!=="start"?`${Math.min(G.i+1,n)}/${n}`:"";
+  gEl("gSound").textContent=S._mute?"🔕":"🔔";
+  if(G.phase==="start"){
+    const preview=buildSteps(G.D,G.two), sets=preview.filter(s=>!s.timer&&!s.interval).length;
+    b.innerHTML=`<div class="glabel">Gym mode</div><h2>${G.D.d} · ${G.D.name}</h2><p class="sub">${sets} sets · about ${Math.round(sets*2.1+12)} min</p>
+      ${G.resume?`<button class="gbtn ok" id="gRes">↻ Resume: step ${G.resume.i+1}</button>`:""}
+      <label class="gopt"><input type="checkbox" id="gTwo" ${G.two?"checked":""}><span><b>Beginner weeks 1–2</b><br><small>Only 2 sets per exercise while you learn the moves (auto-on for your first 2 weeks).</small></span></label>
+      <div class="gopt"><span>🔊 <b>Sound is ${S._mute?"OFF":"ON"}</b>: beeps in the last 3 s of rest. Turn your ringer on (iPhone side switch) to hear it. Tap 🔔 at the top to toggle.</span></div>
+      <div class="gopt"><span>💡 Do the <b>5-min warm-up</b> first: 3 min cycle, arm circles, leg swings.</span></div>
+      <button class="gbtn" id="gGo">${G.resume?"Start over":"▶ Start workout"}</button>`;
+    gEl("gTwo").onchange=e=>{G.two=e.target.checked;gymRender()};
+    gEl("gGo").onclick=()=>{unlockAudio();gymBegin(false)};
+    if(G.resume)gEl("gRes").onclick=()=>{unlockAudio();gymBegin(true)};
+    return;
+  }
+  if(G.phase==="finish"){
+    b.innerHTML=`<div style="font-size:72px;margin-top:20px">🎉</div><h2>Workout done!</h2>
+      <p class="gset">${G.summary.sets} sets in ${G.summary.mins} min</p>
+      <div class="sgrid" style="grid-template-columns:1fr 1fr"><div class="sbox big"><b>${streakNow()}</b><span>day streak 🔥</span></div><div class="sbox"><b>${bestStreak()}</b><span>best streak</span></div></div>
+      <div class="gopt" style="margin-top:12px"><span>🥛 Now: shake + creatine within the hour. Breakfast at 9.</span></div>
+      <button class="gbtn ok" id="gClose">Done</button>`;
+    gEl("gClose").onclick=gymClose; return;
+  }
+  const st=G.steps[G.i], e=E[st.id];
+  if(G.phase==="rest"){
+    const nx=G.steps[G.i+1], ne=E[nx.id];
+    b.innerHTML=ring("Rest")+`<div class="gadj"><button id="gM">−15 s</button><button id="gP">+15 s</button><button id="gSkip">Skip rest ›</button></div>
+      <div class="gnext"><div class="gimg">${visual(nx.id)}</div><div><small>Next up</small><br><b>${ne.n}</b><br><small>${nx.timer||nx.interval?nx.reps:`Set ${nx.set} of ${nx.of} · ${nx.reps}`}</small></div></div>`;
+    gEl("gM").onclick=()=>{if(T){T.endAt-=15000;T.total=Math.max(1,T.total-15);tickTimer()}};
+    gEl("gP").onclick=()=>{if(T){T.endAt+=15000;T.total+=15;tickTimer()}};
+    gEl("gSkip").onclick=()=>gymNext();
+    tickTimer(); return;
+  }
+  const head=`<div class="gimg">${visual(st.id)}</div><div class="glabel">${st.group||""}</div><h2>${e.n}</h2>`;
+  const cues=`<details class="gcues"><summary>Form tips</summary><ul>${e.cues.map(c=>`<li>${c}</li>`).join("")}</ul>${e.safe?`<div class="safe">⚠️ ${e.safe}</div>`:""}</details>`;
+  const nav=`<div class="gnav"><button id="gBack" ${G.i===0?"disabled":""}>‹ Back</button><button id="gSkipEx">Skip exercise ›</button></div>`;
+  if(G.phase==="timer"){
+    const iv=st.interval;
+    b.innerHTML=head+ring(G.tlabel,G.tcls)+(iv?`<p class="gset">Round <b style="display:inline;font-size:20px">${G.round}</b> of ${iv.rounds}</p>`:"")+
+      `<div class="gadj"><button id="gPause">${T&&T.paused?"▶ Resume":"⏸ Pause"}</button><button id="gEnd">✓ Done early</button></div>`;
+    gEl("gPause").onclick=()=>{if(!T)return;if(T.paused){T.endAt=Date.now()+T.remain*1000;T.paused=false}else{T.remain=Math.max(0,(T.endAt-Date.now())/1000);T.paused=true}gymRender()};
+    gEl("gEnd").onclick=()=>{T=null;gymDone()};
+    tickTimer(); return;
+  }
+  // work
+  const timed=st.timer||st.interval||st.hold;
+  const what=st.timer?`<b>${Math.round(st.timer/60)} min</b>${e.n}`:st.interval?`<b>${st.interval.rounds} rounds</b>${st.interval.on} s fast + ${st.interval.off} s easy`
+    :`Set ${st.set} of ${st.of}<b>${st.reps}</b>`;
+  b.innerHTML=head+`<div class="gset">${what}</div>`+
+    `<button class="gbtn ${timed?"":"ok"}" id="gDo">${timed?`▶ Start ${st.timer?Math.round(st.timer/60)+" min timer":st.interval?"intervals":st.hold+" s"+(st.switchAt?" (both sides)":"")}`:"✓ Set done"}</button>`+cues+nav;
+  gEl("gDo").onclick=()=>{unlockAudio();
+    if(st.interval){G.round=1;runInterval(st.interval,"on")}
+    else if(timed){G.phase="timer";G.tlabel=st.switchAt?"First side":"Hold";G.tcls="";gymRender();startTimer(st.timer||st.hold,G.tlabel,()=>gymDone(),{switchAt:st.switchAt})}
+    else gymDone();};
+  gEl("gBack").onclick=()=>{if(G.i>0){T=null;G.i--;G.phase="work";gymSave();gymRender()}};
+  gEl("gSkipEx").onclick=()=>{T=null;const cur=G.steps[G.i].idx;let j=G.i;while(j<G.steps.length&&G.steps[j].idx===cur)j++;
+    if(j>=G.steps.length){gymFinish();return}G.i=j;G.phase="work";gymSave();gymRender()};
+}
+function runInterval(iv,ph){
+  G.phase="timer";G.tlabel=ph==="on"?"Fast!":"Easy";G.tcls=ph==="on"?"":"easy";gymRender();
+  startTimer(ph==="on"?iv.on:iv.off,G.tlabel,()=>{
+    if(ph==="on")runInterval(iv,"off");
+    else if(G.round<iv.rounds){G.round++;runInterval(iv,"on")}
+    else gymDone();});
+}
+gEl("gExit").onclick=()=>{if(!G)return;if(G.phase==="finish"||G.phase==="start"||confirm("Leave Gym mode? Your progress is saved. You can resume from the same step."))gymClose()};
+gEl("gSound").onclick=()=>{S._mute=!S._mute;save();unlockAudio();if(!S._mute)beep(880,.12);if(G)gymRender()};
 
 // ---- library tab ----
 const ORDER=["shoulders","reardelts","lats","traps","chest","biceps","triceps","forearms","abs","obliques","quads","hamstrings","glutes","calves","lowerback"];

@@ -7,6 +7,7 @@ A personal 12-week, low-injury-risk workout and diet plan for building a V-taper
 ## What's on the page
 
 - **Workout:** a 5-day split (Chest, Back, Legs, Shoulders, Full-body circuit). Each exercise has an animation, form tips and per-day ticks.
+- **Gym mode:** shows one exercise at a time, with a rest timer (beeps in the last 3 s, ±15 s, skip), hold and interval timers, and supersets and circuit rounds in order. It keeps the screen awake, can resume after closing, and logs your streak when you finish.
 - **Streak:** a streak tracker (Sunday rest never breaks it), a 12-week calendar, a weekly weight/waist check-in and backup/restore.
 - **Muscles:** a clickable body map, coloured by weekly sets per muscle.
 - **Library:** every exercise grouped by muscle, with swap options.
