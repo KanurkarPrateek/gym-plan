@@ -392,7 +392,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   </div>
   <div id="gBody"></div>
 </div>
-<footer><b id="appVer">Version 2026-11-30</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-11-30b</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
@@ -471,7 +471,7 @@ const M = {
   bbshrug:["traps"], machpress:["shoulders","triceps"], invrow:["lats","traps","biceps"], kneeraise:["abs"],
 };
 const MN = {shoulders:"Shoulders (front + side)",reardelts:"Rear shoulders",chest:"Chest",biceps:"Biceps",triceps:"Triceps",forearms:"Forearms",abs:"Abs",obliques:"Obliques (side abs)",lats:"Lats (V-taper width)",traps:"Traps / upper back",lowerback:"Lower back",glutes:"Glutes",quads:"Quads",hamstrings:"Hamstrings",calves:"Calves"};
-const GIFS = new Set("seatlat pecdeck revpec cablerow legcurl calf bbshrug machpress arnold bikecrunch cablelat chestpress closepd crunch curl dbbench deadbug farmer frontraise goblet hammer incdb incrow incwalk lat legext legpress onerow pushdown pushups rdl reardelt revlunge seatdb shrug sideplank tuck underpd widepd wristdown wristup".split(" "));
+const GIFS = new Set("ohtri facepull woodchop cycle seatlat pecdeck revpec cablerow legcurl calf bbshrug machpress arnold bikecrunch cablelat chestpress closepd crunch curl dbbench deadbug farmer frontraise goblet hammer incdb incrow incwalk lat legext legpress onerow pushdown pushups rdl reardelt revlunge seatdb shrug sideplank tuck underpd widepd wristdown wristup".split(" "));
 
 const DAYS = [
   {d:"Mon",name:"BACK ⭐ + full body",focus:"Focus: lats (V-taper width) · then legs, chest, side delts · abs",items:[
@@ -715,10 +715,21 @@ document.getElementById("updBtn").onclick=async()=>{
     const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}); const html=await r.text();
     const m=html.match(/id="appVer">Version ([^<]+)</), now=document.getElementById("appVer").textContent.replace("Version ","");
     await fetch(location.pathname,{cache:"reload"}).catch(()=>{});
-    if(m&&m[1]!==now){toast("New version found. Updating…");setTimeout(()=>location.reload(),700)}
+    if(m&&m[1]!==now){toast("New version found. Updating…");setTimeout(()=>location.replace(location.pathname+"?v="+Date.now()),700)}
     else{toast("You're on the latest version ✅");b.textContent="⟳ Update app";b.disabled=false}
   }catch(e){toast("No internet. Try again at home.");b.textContent="⟳ Update app";b.disabled=false}
 };
+
+// auto-update: phones keep an old copy of the page, so check for a newer version on open and on return to the app
+async function autoUpdate(){
+  try{
+    const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}), html=await r.text();
+    const m=html.match(/id="appVer">Version ([^<]+)</), now=document.getElementById("appVer").textContent.replace("Version ","");
+    if(m&&m[1]!==now&&!G){toast("New plan version. Updating…");setTimeout(()=>location.replace(location.pathname+"?v="+Date.now()),900)}
+  }catch(e){}
+}
+setTimeout(autoUpdate,1500);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)autoUpdate()});
 
 // ---- gym mode ----
 const REST90=new Set("chestpress incdb legpress widepd cablerow underpd arnold goblet legcurl revlunge bbshrug onerow rdl dbbench machpress".split(" "));
