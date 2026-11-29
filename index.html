@@ -163,6 +163,8 @@ section{display:none} section.on{display:block}
 .gflash{animation:gflash .6s 2}
 @keyframes gflash{50%{background:var(--ok-soft)}}
 .hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.musicbtn{text-decoration:none;display:inline-block;color:var(--accent);margin-left:6px}
+#gMusic{text-decoration:none;background:var(--card);font-size:18px;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto}
 .updbtn{margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;cursor:pointer}
 a.vid{font-size:13px;color:var(--accent);text-decoration:none;font-weight:600}
 .more{margin-top:8px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
@@ -202,7 +204,8 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   <h1>V-Taper Plan</h1>
   <div class="sub">64 kg · 5'7" · 6:30 AM · 5 days/week · low-injury-risk · 12-week block</div>
   <div class="hrow"><button class="streakpill" id="streakPill" title="Open streak">🔥 0-day streak</button>
-  <button class="updbtn" id="updBtn" title="Get the latest version">⟳ Update app</button></div>
+  <button class="updbtn" id="updBtn" title="Get the latest version">⟳ Update app</button>
+  <a class="updbtn musicbtn" href="https://deluxesalonplaylist.in/theme/gym-workout" target="_blank" rel="noopener" title="Free gym playlist (opens in a new tab)">🎵 Gym music</a></div>
 </header>
 <div class="installtip" id="installTip" hidden>
   <b>📲 Add V-Taper to your Home Screen:</b> tap <b>Share</b> <span class="shareico">⬆</span> at the bottom of Safari → <b>Add to Home Screen</b> → <b>Add</b>. Then always open it from the icon.
@@ -388,11 +391,12 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
     <button id="gExit" aria-label="Exit gym mode">✕</button>
     <div class="gprog"><i id="gBar"></i></div>
     <span id="gCount"></span>
+    <a id="gMusic" href="https://deluxesalonplaylist.in/theme/gym-workout" target="_blank" rel="noopener" aria-label="Gym music">🎵</a>
     <button id="gSound" aria-label="Sound on/off">🔔</button>
   </div>
   <div id="gBody"></div>
 </div>
-<footer><b id="appVer">Version 2026-11-30e</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-11-30f</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
