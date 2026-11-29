@@ -392,7 +392,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   </div>
   <div id="gBody"></div>
 </div>
-<footer><b id="appVer">Version 2026-11-30b</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-11-30c</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
@@ -474,28 +474,25 @@ const MN = {shoulders:"Shoulders (front + side)",reardelts:"Rear shoulders",ches
 const GIFS = new Set("ohtri facepull woodchop cycle seatlat pecdeck revpec cablerow legcurl calf bbshrug machpress arnold bikecrunch cablelat chestpress closepd crunch curl dbbench deadbug farmer frontraise goblet hammer incdb incrow incwalk lat legext legpress onerow pushdown pushups rdl reardelt revlunge seatdb shrug sideplank tuck underpd widepd wristdown wristup".split(" "));
 
 const DAYS = [
-  {d:"Mon",name:"BACK ⭐ + full body",focus:"Focus: lats (V-taper width) · then legs, chest, side delts · abs",items:[
-    {label:"Focus: back width (25 min)"},["widepd","4 × 10–12"],["cablerow","3 × 10–12"],["onerow","3 × 12 / arm"],["closepd","2 × 12"],
-    {label:"Full body (15 min, 2 sets each)"},["goblet","2 × 12"],["chestpress","2 × 10"],["lat","2 × 15"],
-    {label:"Abs (5 min)"},["crunch","3 × 15"],["sideplank","2 × 30 s / side"]]},
-  {d:"Tue",name:"LEGS ⭐ + full body",focus:"Focus: quads, hamstrings, glutes, calves · then chest, lats, side delts · obliques",items:[
-    {label:"Focus: legs (25 min)"},["legpress","4 × 10–12"],["legcurl","3 × 12"],["revlunge","2 × 10 / leg"],["legext","2 × 15"],["calf","3 × 15"],
-    {label:"Full body (15 min, 2 sets each)"},["incdb","2 × 10–12"],["underpd","2 × 10"],["lat","2 × 15"],
-    {label:"Obliques (5 min)"},["bikecrunch","3 × 12 / side"],["deadbug","2 × 10 / side"]]},
-  {d:"Wed",name:"CHEST ⭐ + full body",focus:"Focus: upper chest · then lats, hamstrings, rear delts · abs",items:[
-    {label:"Focus: chest (25 min)"},["chestpress","3 × 8–10"],["incdb","3 × 10–12"],["pecdeck","3 × 12–15"],["pushups","2 × as many as you can (stop 2 short of failing)"],
-    {label:"Full body (15 min, 2 sets each)"},["widepd","2 × 12"],["rdl","2 × 12 (light)"],["revpec","2 × 15"],
-    {label:"Abs (5 min)"},["tuck","3 × 10–12"],["plank","2 × 45 s"],
+  {d:"Mon",name:"Upper A",focus:"Chest first · lats · side delts · abs",items:[
+    ["chestpress","3 × 8–10"],["widepd","3 × 10–12"],["pecdeck","2 × 12–15"],["cablerow","3 × 10–12"],["lat","3 × 12–15"],
+    {label:"Abs (5 min)"},["crunch","3 × 15"],["sideplank","2 × 30 s / side"],
+    {label:"Finisher"},["incwalk","8 min"]]},
+  {d:"Tue",name:"Lower A",focus:"Quads first · hamstrings · glutes · calves · abs",items:[
+    ["legpress","4 × 10–12"],["legcurl","3 × 12"],["revlunge","2 × 10 / leg"],["legext","2 × 15"],["calf","3 × 15"],
+    {label:"Abs (5 min)"},["tuck","3 × 10–12"],["deadbug","2 × 10 / side"],
     {label:"Finisher"},["incwalk","6 min"]]},
-  {d:"Thu",name:"SHOULDERS ⭐ + full body",focus:"Focus: front, side & rear delts · traps · then legs, back · forearms",items:[
-    {label:"Focus: shoulders (25 min)"},["arnold","3 × 10–12"],["lat","4 × 12–15 (last set: drop weight, keep going)"],["cablelat","3 × 12 / side"],["facepull","3 × 15"],["bbshrug","3 × 12"],
-    {label:"Full body (10 min, 2 sets each)"},["legpress","2 × 12"],["closepd","2 × 12"],
+  {d:"Wed",name:"V-TAPER ⭐",focus:"Shoulders (front, side, rear) · biceps · triceps",items:[
+    {label:"Shoulders: the width of the V"},["arnold","3 × 10–12"],["lat","4 × 12–15 (last set: drop weight, keep going)"],["cablelat","3 × 12 / side"],["revpec","3 × 15"],
+    {label:"Arms superset: back to back, 3 rounds"},["curl","3 × 12"],["pushdown","3 × 12"],
+    {label:"Arms superset: back to back, 2 rounds"},["hammer","2 × 12"],["ohtri","2 × 12"],
     {label:"Forearm superset: back to back, 2 rounds"},["wristup","2 × 15–20"],["wristdown","2 × 15–20"]]},
-  {d:"Fri",name:"ARMS ⭐ + full-body circuit",focus:"Focus: biceps, triceps, forearms · then a 3-round full-body circuit · core",items:[
-    {label:"Arms superset: biceps + triceps back to back, 3 rounds"},["curl","3 × 12"],["pushdown","3 × 12"],
-    {label:"Arms superset: back to back, 3 rounds"},["hammer","3 × 12"],["ohtri","3 × 12"],
-    {label:"3 rounds: 30 s rest between moves, 90 s between rounds"},["goblet","× 12"],["pushups","× 10"],["incrow","× 12"],["lat","× 12"],
-    {label:"Grip + core"},["farmer","2 × 45–60 s"],["woodchop","3 × 10 / side"],
+  {d:"Thu",name:"Upper B",focus:"Lats first · chest · side delts · obliques",items:[
+    ["underpd","3 × 10"],["onerow","3 × 12 / arm"],["closepd","2 × 12"],["incdb","3 × 10–12"],["pushups","2 × as many as you can (stop 2 short of failing)"],["lat","3 × 12–15"],["facepull","2 × 15"],
+    {label:"Obliques (5 min)"},["bikecrunch","3 × 12 / side"]]},
+  {d:"Fri",name:"Lower B",focus:"Glutes + hamstrings first · quads · calves · grip · core",items:[
+    ["goblet","3 × 12"],["rdl","3 × 10–12"],["legpress","2 × 15"],["legcurl","2 × 12"],["calf","3 × 15"],
+    {label:"Grip + core"},["farmer","2 × 45–60 s"],["woodchop","3 × 10 / side"],["plank","2 × 45 s"],
     {label:"Finisher"},["cycle","6 rounds: 30 s fast + 60 s easy"]]},
   {d:"Sat",name:"Active rest",focus:"30–40 min brisk walk",rest:"Brisk walk 30–40 minutes, or play a sport. No weights."},
   {d:"Sun",name:"Rest",focus:"Recover · measure waist",rest:"Full rest. Measure your waist at the belly button first thing in the morning and note it down. Prep chicken for the week."},
@@ -521,7 +518,7 @@ const get=k=>S[k]||{};
 const set=(k,v)=>{S[k]={...get(k),...v};save();renderReview()};
 S._log=S._log||{}; S._ticks=S._ticks||{}; S._body=S._body||[];
 // new plan (2026-11-30): old 👍/👎 notes and ticks pointed at the old exercise slots, so clear them once. Streak/log/body are kept.
-const PLAN=3;
+const PLAN=4;
 if(S._plan!==PLAN){Object.keys(S).forEach(k=>{if(k[0]!=="_")delete S[k]});S._ticks={};delete S._gym;S._plan=PLAN;save();}
 const pad=n=>String(n).padStart(2,"0");
 const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
