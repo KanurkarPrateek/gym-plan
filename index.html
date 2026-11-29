@@ -405,10 +405,10 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   <div id="gBody"></div>
 </div>
 <div class="msheet min" id="mSheet" hidden>
-  <div class="mh"><span>🎵 Gym music</span><button id="mMin">▼ Hide</button><button id="mStop">✕ Stop</button></div>
+  <div class="mh"><span>🎵 Gym music <small style="font-weight:400;color:var(--muted)">· screen stays on</small></span><button id="mMin">▼ Hide</button><button id="mStop">✕ Stop</button></div>
 </div>
 <button class="mpill" id="mPill" hidden>🎵 Music ▲</button>
-<footer><b id="appVer">Version 2026-11-30g</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-11-30h</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
@@ -750,10 +750,10 @@ const MUSIC_URL="https://deluxesalonplaylist.in/theme/gym-workout";
 const mSheet=document.getElementById("mSheet"), mPill=document.getElementById("mPill");
 function musicOpen(){
   if(!mSheet.querySelector("iframe")){const f=document.createElement("iframe");f.src=MUSIC_URL;f.allow="autoplay; encrypted-media; picture-in-picture";f.title="Gym music";mSheet.appendChild(f);}
-  mSheet.hidden=false; requestAnimationFrame(()=>mSheet.classList.remove("min")); mPill.hidden=true; document.getElementById("gMusic").classList.add("on");
+  mSheet.hidden=false; requestAnimationFrame(()=>mSheet.classList.remove("min")); mPill.hidden=true; document.getElementById("gMusic").classList.add("on"); keepAwake();
 }
 function musicHide(){mSheet.classList.add("min"); mPill.hidden=!mSheet.querySelector("iframe");}
-function musicStop(){const f=mSheet.querySelector("iframe"); if(f)f.remove(); mSheet.classList.add("min"); mPill.hidden=true; document.getElementById("gMusic").classList.remove("on");}
+function musicStop(){const f=mSheet.querySelector("iframe"); if(f)f.remove(); mSheet.classList.add("min"); mPill.hidden=true; document.getElementById("gMusic").classList.remove("on"); if(!G)try{wake&&wake.release()}catch(e){}}
 document.getElementById("musicBtn").onclick=musicOpen;
 document.getElementById("gMusic").onclick=musicOpen;
 mPill.onclick=musicOpen;
@@ -806,7 +806,8 @@ function beep(f=880,d=.15,when=0){if(S._mute||!actx)return;try{const o=actx.crea
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 let wake=null;
 async function keepAwake(){try{if("wakeLock" in navigator&&!wake){wake=await navigator.wakeLock.request("screen");wake.addEventListener("release",()=>wake=null)}}catch(e){}}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&G)keepAwake()});
+const musicOn=()=>!!document.querySelector("#mSheet iframe");
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(G||musicOn()))keepAwake()});
 // timer
 let T=null;
 function startTimer(sec,label,onEnd,opts={}){T={total:sec,endAt:Date.now()+sec*1000,label,onEnd,last:null,...opts};tickTimer()}
@@ -841,7 +842,7 @@ function gymBegin(fromResume){
   G.phase="work"; gymSave(); gymRender();
 }
 function gymSave(){S._gym={vd:G.vd,di:G.di,i:G.i,two:G.two,t0:G.t0};save()}
-function gymClose(){T=null;G=null;gEl("gym").hidden=true;document.body.style.overflow="";try{wake&&wake.release()}catch(e){}renderDay();renderStreak()}
+function gymClose(){T=null;G=null;gEl("gym").hidden=true;document.body.style.overflow="";if(!musicOn())try{wake&&wake.release()}catch(e){}renderDay();renderStreak()}
 function tickExercise(st){const k=`${G.D.d}:${st.idx}`,Tk=S._ticks[G.vd]=S._ticks[G.vd]||{};Tk[k]=1;save()}
 function gymDone(){ // current step finished
   const st=G.steps[G.i]; if(st.lastOfEx)tickExercise(st);
