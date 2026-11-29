@@ -392,7 +392,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   </div>
   <div id="gBody"></div>
 </div>
-<footer><b id="appVer">Version 2026-11-15c</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-11-30</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
@@ -401,6 +401,7 @@ const E = {
   seatdb:{n:"Seated dumbbell shoulder press",img:"Seated_Dumbbell_Press",cues:["Bench upright, back fully against the pad","Start at ear level, press overhead","Don't arch your lower back"]},
   lat:{n:"Dumbbell lateral raise",img:"Side_Lateral_Raise",star:true,cues:["Light weight, slight bend in elbows","Raise out to the side to shoulder height, no higher","Lead with elbows, lower slowly (2–3 s)"],safe:"No swinging. If you need to swing, the weight is too heavy."},
   chestpress:{n:"Chest press machine",img:"Leverage_Chest_Press",cues:["Handles at mid-chest height","Push out, don't lock elbows hard","Slow on the way back"]},
+  ohtri:{n:"Overhead rope triceps extension (cable)",img:"Cable_Rope_Overhead_Triceps_Extension",cues:["Rope on the LOW pulley, turn your back to the machine, rope behind your head","Elbows point up and stay still, step forward into a split stance","Straighten your arms overhead, lower slowly behind your head (2–3 s)"],safe:"Light weight. Keep your ribs down so your lower back doesn't arch."},
   pushdown:{n:"Cable triceps pushdown",img:"Triceps_Pushdown",cues:["Elbows pinned to your sides","Push down till arms are straight","Only forearms move"]},
   incwalk:{n:"Incline treadmill walk",img:"Walking_Treadmill",cues:["Incline 8–10, speed 4.5–5","Don't hold the handrails","You should be breathing hard but able to talk"]},
   widepd:{n:"Wide-grip lat pulldown",img:"Wide-Grip_Lat_Pulldown",star:true,cues:["Grip a bit wider than shoulders","Lean back slightly, pull bar to upper chest","Think 'elbows down to back pockets'"],safe:"Never pull behind your neck."},
@@ -460,7 +461,7 @@ const M = {
   dbbench:["chest","shoulders","triceps"], incdb:["chest","shoulders","triceps"], chestpress:["chest","triceps"], pushups:["chest","triceps","shoulders","abs"],
   seatdb:["shoulders","triceps"], arnold:["shoulders","triceps"], lat:["shoulders"], cablelat:["shoulders"], seatlat:["shoulders"], frontraise:["shoulders"],
   reardelt:["reardelts","traps"], facepull:["reardelts","traps"], shrug:["traps"],
-  pushdown:["triceps"], curl:["biceps"], hammer:["biceps","forearms"],
+  pushdown:["triceps"], ohtri:["triceps"], curl:["biceps"], hammer:["biceps","forearms"],
   widepd:["lats","biceps"], closepd:["lats","biceps"], underpd:["lats","biceps"], incrow:["lats","traps","reardelts","biceps"], onerow:["lats","biceps"],
   farmer:["forearms","traps","abs"], wristup:["forearms"], wristdown:["forearms"],
   crunch:["abs"], tuck:["abs"], deadbug:["abs"], plank:["abs","obliques"], bikecrunch:["obliques","abs"], sideplank:["obliques"], woodchop:["obliques"],
@@ -473,28 +474,29 @@ const MN = {shoulders:"Shoulders (front + side)",reardelts:"Rear shoulders",ches
 const GIFS = new Set("seatlat pecdeck revpec cablerow legcurl calf bbshrug machpress arnold bikecrunch cablelat chestpress closepd crunch curl dbbench deadbug farmer frontraise goblet hammer incdb incrow incwalk lat legext legpress onerow pushdown pushups rdl reardelt revlunge seatdb shrug sideplank tuck underpd widepd wristdown wristup".split(" "));
 
 const DAYS = [
-  {d:"Mon",name:"Chest + abs",focus:"Chest · side delts · triceps · abs",items:[
-    ["chestpress","3 × 8–10"],["incdb","3 × 10–12"],["pecdeck","3 × 12–15"],["lat","3 × 12–15"],["pushdown","3 × 12"],
-    {label:"Abs (6 min)"},["crunch","3 × 15"],["sideplank","2 × 30 s / side"],
-    {label:"Finisher"},["incwalk","8 min"]]},
-  {d:"Tue",name:"Back + forearms",focus:"Back width (lats) · biceps · forearms · abs",items:[
-    ["widepd","3 × 10–12"],["cablerow","3 × 10–12"],["underpd","3 × 10"],["onerow","3 × 12 / arm"],["hammer","3 × 12"],["curl","2 × 12"],
-    {label:"Forearms (4 min)"},["farmer","3 × 45–60 s"],
-    {label:"Abs"},["tuck","3 × 10–12"]]},
-  {d:"Wed",name:"Legs + obliques",focus:"Quads · hamstrings · glutes · calves · side abs",items:[
-    ["goblet","2 × 15 (warm-up for the legs)"],["legpress","3 × 10–12"],["legcurl","3 × 12"],["revlunge","2 × 10 / leg"],["legext","2 × 15"],["calf","3 × 15"],
-    {label:"Obliques (6 min)"},["bikecrunch","3 × 12 / side"],["deadbug","2 × 10 / side"],
-    {label:"Finisher"},["cycle","6 rounds: 30 s fast + 60 s easy"]]},
-  {d:"Thu",name:"SHOULDERS ⭐",focus:"V-taper day · front, side & rear delts · traps · forearms",items:[
-    {label:"Front + side delts"},["arnold","3 × 10–12"],["lat","4 × 12–15 (last set: drop weight, keep going)"],["cablelat","3 × 12 / side"],["frontraise","2 × 12"],
-    {label:"Rear delts + traps (the 3D look from behind)"},["revpec","3 × 15"],["facepull","3 × 15"],["bbshrug","3 × 12"],
-    {label:"Forearm superset: back to back, 2 rounds"},["wristup","2 × 15–20"],["wristdown","2 × 15–20"],
+  {d:"Mon",name:"BACK ⭐ + full body",focus:"Focus: lats (V-taper width) · then legs, chest, side delts · abs",items:[
+    {label:"Focus: back width (25 min)"},["widepd","4 × 10–12"],["cablerow","3 × 10–12"],["onerow","3 × 12 / arm"],["closepd","2 × 12"],
+    {label:"Full body (15 min, 2 sets each)"},["goblet","2 × 12"],["chestpress","2 × 10"],["lat","2 × 15"],
+    {label:"Abs (5 min)"},["crunch","3 × 15"],["sideplank","2 × 30 s / side"]]},
+  {d:"Tue",name:"LEGS ⭐ + full body",focus:"Focus: quads, hamstrings, glutes, calves · then chest, lats, side delts · obliques",items:[
+    {label:"Focus: legs (25 min)"},["legpress","4 × 10–12"],["legcurl","3 × 12"],["revlunge","2 × 10 / leg"],["legext","2 × 15"],["calf","3 × 15"],
+    {label:"Full body (15 min, 2 sets each)"},["incdb","2 × 10–12"],["underpd","2 × 10"],["lat","2 × 15"],
+    {label:"Obliques (5 min)"},["bikecrunch","3 × 12 / side"],["deadbug","2 × 10 / side"]]},
+  {d:"Wed",name:"CHEST ⭐ + full body",focus:"Focus: upper chest · then lats, hamstrings, rear delts · abs",items:[
+    {label:"Focus: chest (25 min)"},["chestpress","3 × 8–10"],["incdb","3 × 10–12"],["pecdeck","3 × 12–15"],["pushups","2 × as many as you can (stop 2 short of failing)"],
+    {label:"Full body (15 min, 2 sets each)"},["widepd","2 × 12"],["rdl","2 × 12 (light)"],["revpec","2 × 15"],
+    {label:"Abs (5 min)"},["tuck","3 × 10–12"],["plank","2 × 45 s"],
     {label:"Finisher"},["incwalk","6 min"]]},
-  {d:"Fri",name:"Full-body circuit + core",focus:"Fat burner · 4 rounds · abs",items:[
-    {label:"4 rounds: 30 s rest between moves, 90 s between rounds"},
-    ["goblet","× 15"],["pushups","× 10"],["incrow","× 12"],["rdl","× 12"],["lat","× 12"],["deadbug","× 10 / side"],
-    {label:"Core (6 min)"},["woodchop","3 × 10 / side"],["plank","2 × 45 s"],
-    {label:"Finisher"},["cycle","8 min easy"]]},
+  {d:"Thu",name:"SHOULDERS ⭐ + full body",focus:"Focus: front, side & rear delts · traps · then legs, back · forearms",items:[
+    {label:"Focus: shoulders (25 min)"},["arnold","3 × 10–12"],["lat","4 × 12–15 (last set: drop weight, keep going)"],["cablelat","3 × 12 / side"],["facepull","3 × 15"],["bbshrug","3 × 12"],
+    {label:"Full body (10 min, 2 sets each)"},["legpress","2 × 12"],["closepd","2 × 12"],
+    {label:"Forearm superset: back to back, 2 rounds"},["wristup","2 × 15–20"],["wristdown","2 × 15–20"]]},
+  {d:"Fri",name:"ARMS ⭐ + full-body circuit",focus:"Focus: biceps, triceps, forearms · then a 3-round full-body circuit · core",items:[
+    {label:"Arms superset: biceps + triceps back to back, 3 rounds"},["curl","3 × 12"],["pushdown","3 × 12"],
+    {label:"Arms superset: back to back, 3 rounds"},["hammer","3 × 12"],["ohtri","3 × 12"],
+    {label:"3 rounds: 30 s rest between moves, 90 s between rounds"},["goblet","× 12"],["pushups","× 10"],["incrow","× 12"],["lat","× 12"],
+    {label:"Grip + core"},["farmer","2 × 45–60 s"],["woodchop","3 × 10 / side"],
+    {label:"Finisher"},["cycle","6 rounds: 30 s fast + 60 s easy"]]},
   {d:"Sat",name:"Active rest",focus:"30–40 min brisk walk",rest:"Brisk walk 30–40 minutes, or play a sport. No weights."},
   {d:"Sun",name:"Rest",focus:"Recover · measure waist",rest:"Full rest. Measure your waist at the belly button first thing in the morning and note it down. Prep chicken for the week."},
 ];
@@ -518,6 +520,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const get=k=>S[k]||{};
 const set=(k,v)=>{S[k]={...get(k),...v};save();renderReview()};
 S._log=S._log||{}; S._ticks=S._ticks||{}; S._body=S._body||[];
+// new plan (2026-11-30): old 👍/👎 notes and ticks pointed at the old exercise slots, so clear them once. Streak/log/body are kept.
+const PLAN=3;
+if(S._plan!==PLAN){Object.keys(S).forEach(k=>{if(k[0]!=="_")delete S[k]});S._ticks={};delete S._gym;S._plan=PLAN;save();}
 const pad=n=>String(n).padStart(2,"0");
 const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
