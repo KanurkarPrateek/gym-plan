@@ -216,7 +216,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
 <body>
 <header>
   <h1>V-Taper Plan</h1>
-  <div class="sub">64 kg · 5'7" · 6:30 AM · 5 days/week · low-injury-risk · 12-week block</div>
+  <div class="sub">64 kg · 5'7" · 6:30–8:00 AM · 5 days/week + optional Sat · low-injury-risk · 12-week block</div>
   <div class="hrow"><button class="streakpill" id="streakPill" title="Open streak">🔥 0-day streak</button>
   <button class="updbtn" id="updBtn" title="Get the latest version">⟳ Update app</button>
   <button class="updbtn musicbtn" id="musicBtn" title="Play gym music inside the app">🎵 Gym music</button></div>
@@ -246,7 +246,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   <div class="sgrid">
     <div class="sbox big"><b id="stCur">0</b><span>day streak 🔥</span></div>
     <div class="sbox"><b id="stBest">0</b><span>best streak</span></div>
-    <div class="sbox"><b id="stWeek">0/6</b><span>this week</span></div>
+    <div class="sbox"><b id="stWeek">0/5</b><span>this week</span></div>
     <div class="sbox"><b id="stTotal">0</b><span>days logged</span></div>
   </div>
   <div class="box" id="stMsg"></div>
@@ -257,7 +257,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
     <p class="sub" style="margin:8px 0 0">Tap any past day to mark it done / not done (if you forgot to log).</p>
   </div>
   <div class="box"><h3>How the streak works</h3><ul>
-    <li><b>Mon–Fri</b> = gym day, <b>Sat</b> = walk day. Log each one to keep the streak.</li>
+    <li><b>Mon–Fri</b> = gym day: log each one to keep the streak. <b>Sat</b> (pump or walk) is a bonus: logging it adds to the streak, skipping it never breaks it.</li>
     <li>A gym day logs itself when you tick every exercise. Or tap <b>“Log today”</b> at the bottom of the workout.</li>
     <li><b>Sunday</b> is rest. It never breaks your streak.</li>
     <li>Today doesn't break the streak until it's over, so there's always time to train.</li></ul></div>
@@ -351,14 +351,19 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
 <section id="rules">
   <div class="box"><h3>Safety (every session)</h3><ol>
     <li>Weeks 1–2: do only <b>2 sets</b> of every exercise with light weights (about 60%). Learn the movement. Full sets from week 3.</li>
-    <li>Stop every set with 2 reps still in the tank.</li>
+    <li><b>Free weights</b> (dumbbells, barbell, lunges, RDL, hip thrust, goblet squat): stop every set with 2 reps still in the tank. <b>Machines and cables:</b> the last set goes to failure (the plan marks which), but only with clean reps. When form breaks, the set is over. Not in weeks 1–2.</li>
     <li>Sharp or joint pain → stop that exercise. Muscle burn is fine.</li>
     <li>Warm up 5–7 minutes, every time. 6:30 AM bodies are stiff.</li>
     <li>Breathe out on the hard part. Don't hold your breath.</li></ol></div>
-  <div class="box"><h3>How a session runs (~60 min)</h3>
-    <b>Warm-up 5–7 min</b>: 3 min cycle, arm circles, leg swings, 2 light sets of the first exercise.<br>
-    <b>Weights 40–45 min</b>: rest <b>2 min after each set of the first exercise</b> (your heaviest lift), 60–90 s on the rest, 45 s on abs. Gym mode times this for you.<br>
-    <b>Finisher ~10 min</b>.</div>
+  <div class="box"><h3>How a session runs (~90 min, 6:30–8:00)</h3>
+    <b>Warm-up 8–10 min</b>: 3 min cycle, arm circles, band pull-aparts, leg swings, hip circles, then 2 light sets of the first exercise.<br>
+    <b>Weights 55–60 min</b>: rest <b>2½ min</b> on the first lift, <b>2 min</b> on other big lifts, 60 s on small ones, 45 s on abs. Gym mode times it.<br>
+    <b>Cardio 20 min</b>: incline walk on Mon, Tue, Thu and Sat; bike intervals + easy walk on Wed and Fri.<br>
+    <b>Stretch 3–5 min</b>: chest doorway stretch, lats on the rack, hip flexors.<br><br>
+    <b>High intensity, the safe way:</b> intensity = how close you get to your real limit, not jumping or rushing.
+    <ul><li><b>"Last set: to failure"</b>: keep going until you can't do one more clean rep.</li>
+    <li><b>"Last set: drop set"</b>: hit your limit, drop the weight ~30% straight away, hit your limit again. That's one set.</li>
+    <li><b>Back off for a week</b> (stop 2 reps short everywhere) if lifts go down 2 sessions in a row, joints ache, or sleep gets bad.</li></ul></div>
   <div class="box ok"><h3>Road to your first pull-up</h3><ol>
     <li><b>Weeks 1–6:</b> just follow the plan. Lat pulldowns + cable rows build the exact muscles a pull-up needs.</li>
     <li><b>Pulldown test:</b> when you can pulldown about 70–80% of your bodyweight (45–50 kg) for 8 clean reps, try one pull-up.</li>
@@ -370,7 +375,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
     <li>When even that is easy on the Arnold press → switch to the <b>shoulder press machine</b> (see Library tab). Incline dumbbell press → set the bench to 30° inside the power rack, safety bars just above chest height, and do an <b>incline barbell press</b>.</li>
     <li><b>Hip thrust</b> uses the barbell, so it never runs out of weight. Romanian deadlift: when 2 × 10 kg feels easy for 12, do it on <b>one leg</b> (one dumbbell, hold the rack with the other hand).</li></ul></div>
   <div class="box ok"><h3>Your goal: V-taper at very low body fat</h3><ul>
-    <li><b>The look = wide shoulders + wide back + full upper chest + full arms + small waist.</b> The plan puts the most sets on exactly those: lats ~14 sets/week, side delts ~11, upper chest 7, biceps and triceps ~7 each.</li>
+    <li><b>The look = wide shoulders + wide back + full upper chest + full arms + small waist.</b> The plan puts the most sets on exactly those: lats ~19 sets/week, side delts ~17, upper chest ~9, biceps and triceps ~9 each (plus more on the optional Saturday pump).</li>
     <li><b>Lifting builds the shape, diet reveals it.</b> Getting stronger every week tells your body to keep muscle while you lose fat. More cardio does not.</li>
     <li><b>Stage 1 (now → ~15% fat):</b> 2,000 kcal, 150 g protein, 8–10k steps. Waist should drop 0.5–1 cm every 2 weeks while lifts go up.</li>
     <li><b>Stage 2 (~15% → 10–12%):</b> the last bit is slow. Expect to drop calories a little more (Streak tab tells you when your waist stalls) and push steps to 10–12k. Strength may flatten here. That's normal; keep the weights, don't chase new records.</li>
@@ -378,7 +383,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
     <li>Honest timeline from skinny-fat: <b>visible upper abs ~3–4 months</b>, sharp V-taper at 10–12% <b>~6–9 months</b> of steady work.</li></ul></div>
   <div class="box ok"><h3>Shoulders = the V-taper</h3><ul>
     <li><b>Wednesday is V-taper day</b>: Arnold press, dumbbell + cable lateral raises, reverse pec deck, barbell shrugs, then a 3-round arms superset.</li>
-    <li>Side delts get lateral raises Mon, Wed and Thu (3×/week), and lats are trained Mon and Thu with pulldowns + rows. Wide side delts + wide lats + small waist = the V.</li>
+    <li>Side delts get lateral raises Mon, Tue, Wed and Thu (4×/week; they recover fast), and lats are trained Mon, Wed and Thu. Wide side delts + wide lats + small waist = the V.</li>
     <li><b>Upper chest:</b> low-to-high cable fly on Monday + incline press on Thursday. It's what makes a chest look full in a T-shirt.</li>
     <li>Rear delts and face pulls keep the shoulder joint healthy and make you look broad from behind.</li></ul></div>
   <div class="box"><h3>Abs & forearms: what to expect</h3><ul>
@@ -426,7 +431,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   <div class="mh"><span>🎵 Gym music <small style="font-weight:400;color:var(--muted)">· screen stays on</small></span><button id="mMin">▼ Hide</button><button id="mStop">✕ Stop</button></div>
 </div>
 <button class="mpill" id="mPill" hidden>🎵 Music ▲</button>
-<footer><b id="appVer">Version 2026-12-10a</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-12-10b</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
@@ -510,39 +515,48 @@ const M = {
 const MN = {shoulders:"Shoulders (front + side)",reardelts:"Rear shoulders",chest:"Chest",biceps:"Biceps",triceps:"Triceps",forearms:"Forearms",abs:"Abs",obliques:"Obliques (side abs)",lats:"Lats (V-taper width)",traps:"Traps / upper back",lowerback:"Lower back",glutes:"Glutes",quads:"Quads",hamstrings:"Hamstrings",calves:"Calves"};
 const GIFS = new Set("ohtri facepull woodchop cycle seatlat pecdeck revpec cablerow legcurl calf bbshrug machpress arnold bikecrunch cablelat chestpress closepd crunch curl dbbench deadbug farmer frontraise goblet hammer incdb incrow incwalk lat legext legpress onerow pushdown pushups rdl reardelt revlunge seatdb shrug sideplank tuck underpd widepd wristdown wristup".split(" "));
 
+// intensity: F = last set to failure (machines/cables only), DS = last set drop set
+const F=" (last set: to failure, clean reps only)", DS=" (last set: drop set, take off ~30% and go again)";
 const DAYS = [
   {d:"Mon",name:"Upper A",focus:"Chest + upper chest · lats · side delts · arms · abs",items:[
-    ["chestpress","3 × 8–10"],["widepd","3 × 10–12"],["lowfly","3 × 12–15"],["cablerow","3 × 10–12"],["lat","3 × 12–15"],
-    {label:"Arms superset: back to back, 2 rounds"},["hammer","2 × 12"],["ohtri","2 × 12"],
+    ["chestpress","3 × 8–10"+F],["widepd","4 × 10–12"+F],["lowfly","3 × 12–15"+DS],["cablerow","3 × 10–12"+F],["lat","4 × 12–15"+DS],
+    {label:"Arms superset: back to back, 3 rounds"},["hammer","3 × 12"],["ohtri","3 × 12"],
     {label:"Abs (5 min)"},["cablecrunch","3 × 10–12"],["sideplank","2 × 30 s / side"],
-    {label:"Finisher"},["incwalk","6 min"]]},
-  {d:"Tue",name:"Lower A",focus:"Quads first · hamstrings · glutes · calves · forearms · abs",items:[
-    ["legpress","4 × 10–12"],["legcurl","3 × 10–12"],["revlunge","3 × 10 / leg"],["legext","2 × 15"],["calf","3 × 15"],
+    {label:"Cardio"},["incwalk","20 min"]]},
+  {d:"Tue",name:"Lower A",focus:"Quads first · hamstrings · glutes · calves · side delts · forearms · abs",items:[
+    ["legpress","4 × 10–12"+F],["legcurl","3 × 10–12"+F],["revlunge","3 × 10 / leg"],["legext","2 × 15"+DS],["calf","3 × 15"+F],
+    {label:"Extra V-taper: side delts"},["cablelat","3 × 12 / side"],
     {label:"Forearm superset: back to back, 2 rounds"},["wristup","2 × 15–20"],["wristdown","2 × 15–20"],
     {label:"Abs (5 min)"},["tuck","3 × 10–12"],["deadbug","2 × 10 / side"],
-    {label:"Finisher"},["incwalk","6 min"]]},
-  {d:"Wed",name:"V-TAPER ⭐",focus:"Shoulders (front, side, rear) · traps · biceps · triceps",items:[
-    {label:"Shoulders: the width of the V"},["arnold","3 × 10–12"],["lat","3 × 12–15 (last set: drop weight, keep going)"],["cablelat","2 × 12 / side"],["revpec","3 × 15"],
+    {label:"Cardio"},["incwalk","20 min"]]},
+  {d:"Wed",name:"V-TAPER ⭐",focus:"Shoulders (front, side, rear) · lats · traps · biceps · triceps",items:[
+    {label:"Shoulders: the width of the V"},["arnold","3 × 10–12"],["lat","4 × 12–15"+DS],["cablelat","3 × 12 / side"],["revpec","3 × 15"+F],
+    {label:"Lats: the width of the back"},["widepd","3 × 10–12"+F],
     {label:"Traps: the slope from neck to shoulders"},["bbshrug","3 × 12–15"],
-    {label:"Arms superset: biceps + triceps back to back, 3 rounds"},["curl","3 × 10–12"],["pushdown","3 × 10–12"],
-    {label:"Finisher"},["incwalk","8 min"]]},
+    {label:"Arms superset: biceps + triceps back to back, 3 rounds"},["curl","3 × 10–12"],["pushdown","3 × 10–12"+DS],
+    {label:"Cardio: bike intervals, then easy walk"},["cycle","8 rounds: 20 s hard + 70 s easy"],["incwalk","8 min"]]},
   {d:"Thu",name:"Upper B",focus:"Lats first · upper chest · side delts · rear delts · arms · obliques",items:[
-    ["underpd","3 × 10"],["onerow","3 × 12 / arm"],["incdb","4 × 10–12"],["closepd","2 × 12"],["lat","3 × 12–15"],["facepull","2 × 15"],
-    {label:"Arms superset: back to back, 2 rounds"},["hammer","2 × 12"],["ohtri","2 × 12"],
-    {label:"Obliques (5 min)"},["bikecrunch","3 × 12 / side"]]},
+    ["underpd","3 × 10"+F],["onerow","3 × 12 / arm"],["incdb","4 × 10–12"],["lowfly","2 × 12–15"+DS],["closepd","3 × 12"+F],["lat","3 × 12–15"+DS],["facepull","3 × 15"],
+    {label:"Arms superset: back to back, 3 rounds"},["hammer","3 × 12"],["ohtri","3 × 12"],
+    {label:"Obliques (5 min)"},["bikecrunch","3 × 12 / side"],
+    {label:"Cardio"},["incwalk","20 min"]]},
   {d:"Fri",name:"Lower B",focus:"Glutes + hamstrings first · quads · calves · grip · core",items:[
-    ["hipthrust","3 × 10–12"],["rdl","3 × 10–12"],["legcurl","3 × 10–12"],["legpress","3 × 12–15"],["goblet","2 × 12"],["calf","3 × 15"],
+    ["hipthrust","3 × 10–12"],["rdl","3 × 10–12"],["legcurl","3 × 10–12"+F],["legpress","3 × 12–15"+F],["goblet","2 × 12"],["calf","3 × 15"+F],
     {label:"Grip + core"},["farmer","2 × 45–60 s"],["woodchop","3 × 10 / side"],
-    {label:"Finisher"},["cycle","6 rounds: 30 s fast + 60 s easy"]]},
-  
-{d:"Sat",name:"Active rest",focus:"30–40 min brisk walk",rest:"Brisk walk 30–40 minutes, or play a sport. No weights."},
+    {label:"Cardio: bike intervals, then easy walk"},["cycle","8 rounds: 20 s hard + 70 s easy"],["incwalk","8 min"]]},
+  {d:"Sat",name:"Pump (optional)",focus:"Side delts · upper chest · lats · arms · light, high reps",
+    note:"<b>Optional.</b> Light weights, 15–20 reps, short rest, chase the pump, not heavy numbers. Slept under 7 h or feeling beaten up? Skip it and just walk 30–40 min. Your streak is safe either way.",items:[
+    {label:"Shoulders superset: 3 rounds"},["lat","3 × 15–20"],["revpec","3 × 15–20"],
+    {label:"Upper chest + lats superset: 3 rounds"},["lowfly","3 × 15"],["widepd","3 × 15"],
+    {label:"Arms superset: 3 rounds"},["curl","3 × 15"],["pushdown","3 × 15"],
+    {label:"Cardio"},["incwalk","20 min"]]},
   {d:"Sun",name:"Rest",focus:"Recover · measure waist",rest:"Full rest. Measure your waist at the belly button first thing in the morning and log it on the Streak tab. <b>First Sunday of the month:</b> take front, side and back photos (same light, same spot, same time). Prep chicken for the week."},
 ];
 
 const MEALS = [
   ["6:00 AM","Before gym",["1 banana","Pre-workout <b>or</b> black coffee (never both)"],"~100 kcal"],
-  ["7:45 AM","Post-workout shake",["1 scoop whey + 250 ml toned milk","~20 g nuts total: 6 almonds, 4 cashews, 2 walnut halves","Creatine 3–5 g"],"~390 kcal · 34 g P"],
-  ["9:00 AM","Breakfast",["2 whole eggs + 3 whites (bhurji / omelette with veg)","2 slices multigrain bread","1 <b>level</b> tbsp peanut butter (measure it)"],"~425 kcal · 33 g P"],
+  ["8:15 AM","Post-workout shake",["1 scoop whey + 250 ml toned milk","~20 g nuts total: 6 almonds, 4 cashews, 2 walnut halves","Creatine 3–5 g"],"~390 kcal · 34 g P"],
+  ["9:30 AM","Breakfast",["2 whole eggs + 3 whites (bhurji / omelette with veg)","2 slices multigrain bread","1 <b>level</b> tbsp peanut butter (measure it)"],"~425 kcal · 33 g P"],
   ["1:30 PM","Lunch",["150 g chicken breast (tandoori / grilled / home curry, 1 tsp oil)","2 roti or 1 cup rice","1 bowl dal, sabzi, 1 bowl curd, salad"],"~580 kcal · 45 g P"],
   ["5:00 PM","Snack",["2 boiled eggs or 30 g roasted chana","1 fruit (apple / guava / orange)"],"~150 kcal · 10 g P"],
   ["8:30 PM","Dinner (light)",["150 g chicken or 100 g paneer","1–2 roti, sabzi, big salad"],"~450 kcal · 38 g P"],
@@ -569,6 +583,7 @@ const todayS=ds(TODAY);
 const mondayOf=d=>addDays(d,-((d.getDay()+6)%7));
 const viewDate=i=>ds(addDays(mondayOf(TODAY),i)); // date of weekday i in this week
 const isSun=s=>new Date(s+"T12:00").getDay()===0;
+const isFree=s=>{const g=new Date(s+"T12:00").getDay();return g===0||g===6}; // Sat optional, Sun rest
 {const first=Object.keys(S._log).sort()[0]; if(!S._start||(first&&first<S._start))S._start=first&&first<todayS?first:todayS; save();}
 
 // ---- weight log: S._lift[exercise][date] = [{kg,r} per set] ----
@@ -607,6 +622,7 @@ function renderDay(){
     dayEl.innerHTML=h+`<div class="box">${D.rest}</div>`+(D.d==="Sun"?`<div class="logbar ok">😴 Rest day: your streak is safe. Recover well.</div>`:logBar(vd,future));
     bindLog(vd);return}
   if(!future)h+=`<button class="gymstart" id="gymStart">▶ Start Gym mode<small>one exercise at a time · rest timer · auto-logs your streak</small></button>`;
+  if(D.note)h+=`<div class="box ok">${D.note}</div>`;
   if(isEasyWeek())h+=`<div class="box warn"><b>🌿 Week ${weekNo()}: easy week.</b> Same exercises, half the sets, ~10% lighter. Your body catches up and you come back stronger. Gym mode does this for you.</div>`;
   h+=`<div class="box"><b>Warm-up 5–7 min:</b> 3 min cycle → arm circles, leg swings → 2 light sets of the first exercise.</div>`;
   let n=0;
@@ -700,7 +716,7 @@ function streakNow(){
   let n=0,d=new Date(TODAY);
   if(!S._log[ds(d)])d=addDays(d,-1); // today isn't over yet
   for(let i=0;i<4000;i++){const s=ds(d);
-    if(S._log[s])n++; else if(!isSun(s))break;
+    if(S._log[s])n++; else if(!isFree(s))break;
     d=addDays(d,-1);}
   return n;
 }
@@ -708,7 +724,7 @@ function bestStreak(){
   const keys=Object.keys(S._log).sort(); if(!keys.length)return 0;
   let best=0,run=0,d=new Date(keys[0]+"T12:00");
   while(ds(d)<=todayS){const s=ds(d);
-    if(S._log[s]){run++;best=Math.max(best,run)} else if(!isSun(s)&&s!==todayS)run=0;
+    if(S._log[s]){run++;best=Math.max(best,run)} else if(!isFree(s)&&s!==todayS)run=0;
     d=addDays(d,1);}
   return best;
 }
@@ -719,8 +735,8 @@ function renderStreak(){
   document.getElementById("stCur").textContent=cur;
   document.getElementById("stBest").textContent=best;
   document.getElementById("stTotal").textContent=Object.keys(S._log).length;
-  const mon=mondayOf(TODAY); let wk=0; for(let i=0;i<6;i++)if(S._log[ds(addDays(mon,i))])wk++;
-  document.getElementById("stWeek").textContent=`${wk}/6`;
+  const mon=mondayOf(TODAY); let wk=0; for(let i=0;i<5;i++)if(S._log[ds(addDays(mon,i))])wk++;
+  document.getElementById("stWeek").textContent=`${wk}/5${S._log[ds(addDays(mon,5))]?" +Sat":""}`;
   const next=[...MILESTONES].reverse().find(m=>m[0]>cur);
   const hit=MILESTONES.find(m=>cur>=m[0]);
   const todayDone=!!S._log[todayS], sun=isSun(todayS);
@@ -730,7 +746,7 @@ function renderStreak(){
   // calendar: 12 weeks ending this week
   const start=addDays(mondayOf(TODAY),-77); let h="";
   for(let i=0;i<84;i++){const d=addDays(start,i), s=ds(d);
-    const cls=s>todayS?"future":S._log[s]?"done":s<S._start?"pre":isSun(s)?"rest":s===todayS?"":"miss";
+    const cls=s>todayS?"future":S._log[s]?"done":s<S._start?"pre":isFree(s)?"rest":s===todayS?"":"miss";
     h+=`<button class="${cls}${s===todayS?" today":""}" data-d="${s}" title="${s}">${d.getDate()}</button>`;}
   const cal=document.getElementById("cal"); cal.innerHTML=h;
   cal.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=b.dataset.d; if(s>todayS)return;
@@ -806,7 +822,7 @@ document.getElementById("mStop").onclick=musicStop;
 // ---- gym mode ----
 const REST90=new Set("hipthrust chestpress incdb legpress widepd cablerow underpd arnold goblet legcurl revlunge bbshrug onerow rdl dbbench machpress".split(" "));
 const REST45=new Set("crunch tuck bikecrunch deadbug sideplank plank woodchop wristup wristdown kneeraise".split(" "));
-const restFor=id=>REST90.has(id)?90:REST45.has(id)?45:60;
+const restFor=id=>REST90.has(id)?120:REST45.has(id)?45:60;
 function parseSets(s){
   let m=s.match(/^(\d+)\s*×\s*(.*)$/);
   if(m){const n=+m[1], r=m[2].trim(), h=r.match(/^(\d+)(?:–\d+)?\s*s\b/);
@@ -817,6 +833,7 @@ function parseSets(s){
   m=s.match(/^(\d+)\s*min/); if(m)return {timer:+m[1]*60,reps:s};
   return {n:1,reps:s};
 }
+const lastNote=(r,notLast,two)=>notLast||two?r.replace(/\s*\(last set[^)]*\)/,""):r.replace(/\(last set: /,"(LAST SET: ");
 function buildSteps(D,two,easy){
   const steps=[], items=D.items, first=items.findIndex(Array.isArray); let group=null;
   for(let i=0;i<items.length;i++){
@@ -827,7 +844,7 @@ function buildSteps(D,two,easy){
       const block=[]; let j=i; while(j<items.length&&Array.isArray(items[j])){block.push([items[j],j]);j++}
       let R=rm?+rm[1]:Math.max(...block.map(([b])=>parseSets(b[1]).n||1)); if(two&&!rm)R=Math.min(R,2); else if(easy&&!rm)R=Math.ceil(R/2);
       for(let r=1;r<=R;r++)block.forEach(([b,idx],bi)=>{const p=parseSets(b[1]), last=bi===block.length-1;
-        steps.push({id:b[0],idx,reps:p.reps,hold:p.hold,switchAt:p.switchAt,set:r,of:R,
+        steps.push({id:b[0],idx,reps:lastNote(p.reps,r<R,two),hold:p.hold,switchAt:p.switchAt,set:r,of:R,
           group:rm?`Circuit · round ${r} of ${R}`:`Superset · round ${r} of ${R}`,
           rest:last?(r===R?(rm?90:60):(rm?90:75)):(rm?30:0),lastOfEx:r===R});});
       i=j-1; group=null; continue;
@@ -835,7 +852,7 @@ function buildSteps(D,two,easy){
     const p=parseSets(it[1]);
     if(p.timer||p.interval){steps.push({id:it[0],idx:i,reps:p.reps,timer:p.timer,interval:p.interval,group,set:1,of:1,rest:0,lastOfEx:true});continue}
     const n=two?Math.min(p.n,2):easy?Math.ceil(p.n/2):p.n;
-    for(let s=1;s<=n;s++)steps.push({id:it[0],idx:i,reps:s<n?p.reps.replace(/\s*\(last set[^)]*\)/,""):p.reps.replace(/\(last set: /,"(LAST SET: "),hold:p.hold,switchAt:p.switchAt,set:s,of:n,group,rest:i===first&&REST90.has(it[0])?120:restFor(it[0]),lastOfEx:s===n});
+    for(let s=1;s<=n;s++)steps.push({id:it[0],idx:i,reps:lastNote(p.reps,s<n,two),hold:p.hold,switchAt:p.switchAt,set:s,of:n,group,rest:i===first&&REST90.has(it[0])?150:restFor(it[0]),lastOfEx:s===n});
   }
   if(steps.length)steps[steps.length-1].rest=0;
   return steps;
@@ -906,7 +923,7 @@ function gymRender(){
   gEl("gSound").textContent=S._mute?"🔕":"🔔";
   if(G.phase==="start"){
     const preview=buildSteps(G.D,G.two,G.easy), sets=preview.filter(s=>!s.timer&&!s.interval).length;
-    b.innerHTML=`<div class="glabel">Gym mode</div><h2>${G.D.d} · ${G.D.name}</h2><p class="sub">${sets} sets · about ${Math.round(sets*2.1+12)} min</p>
+    b.innerHTML=`<div class="glabel">Gym mode</div><h2>${G.D.d} · ${G.D.name}</h2><p class="sub">${sets} sets · about ${Math.round(preview.reduce((a,x)=>a+(x.timer||0)+(x.interval?x.interval.rounds*(x.interval.on+x.interval.off):0)+(x.timer||x.interval?0:x.hold||40)+x.rest,0)/60+8)} min with warm-up</p>
       ${G.resume?`<button class="gbtn ok" id="gRes">↻ Resume: step ${G.resume.i+1}</button>`:""}
       <label class="gopt"><input type="checkbox" id="gTwo" ${G.two?"checked":""}><span><b>Beginner weeks 1–2</b><br><small>Only 2 sets per exercise while you learn the moves (auto-on for your first 2 weeks).</small></span></label>
       <label class="gopt"><input type="checkbox" id="gEasy" ${G.easy?"checked":""}><span><b>🌿 Easy week</b><br><small>Half the sets, ~10% lighter. Auto-on every 7th week (you're in week ${weekNo()}).</small></span></label>
@@ -923,7 +940,7 @@ function gymRender(){
     b.innerHTML=`<div style="font-size:72px;margin-top:20px">🎉</div><h2>Workout done!</h2>
       <p class="gset">${G.summary.sets} sets in ${G.summary.mins} min</p>
       <div class="sgrid" style="grid-template-columns:1fr 1fr"><div class="sbox big"><b>${streakNow()}</b><span>day streak 🔥</span></div><div class="sbox"><b>${bestStreak()}</b><span>best streak</span></div></div>
-      <div class="gopt" style="margin-top:12px"><span>🥛 Now: shake + creatine within the hour. Breakfast at 9.</span></div>
+      <div class="gopt" style="margin-top:12px"><span>🥛 Now: shake + creatine within the hour. Breakfast at 9:30.</span></div>
       <button class="gbtn ok" id="gClose">Done</button>`;
     gEl("gClose").onclick=gymClose; return;
   }
