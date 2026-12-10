@@ -117,6 +117,32 @@ section{display:none} section.on{display:block}
 .logbar.ok{border:2px solid var(--ok);background:var(--ok-soft)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.3);animation:tin .3s both}
 @keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+@media (max-width:640px){.dgrid{grid-template-columns:repeat(2,1fr)}}
+.dgrid label,.dfield{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.dgrid input,.dnote{font:inherit;font-size:17px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.seg{display:flex;gap:4px;margin:2px 0 8px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:8px 0;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.wknav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.wknav b{flex:1;text-align:center}
+.wknav button,.dbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:8px 12px;border-radius:10px;cursor:pointer}
+.dbtn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.charts{grid-template-columns:1fr}}
+.chart h4{margin:0;font-size:14px}.chart small{color:var(--muted)}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .bar{fill:var(--accent)}.chart .bar.low{fill:var(--heat2)}
+.chart .goal{stroke:var(--muted);stroke-dasharray:4 3;stroke-width:1}
+.chart .base{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--muted);font-size:11px}
+.chart .ln{fill:none;stroke:var(--accent);stroke-width:2}.chart .dot{fill:var(--accent);stroke:var(--card);stroke-width:2}
+.chart .hit{fill:transparent}
+.ins li{margin:4px 0}
+.ltable{width:100%;border-collapse:collapse;font-size:14px}
+.ltable td,.ltable th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}
+.ltable th{font-size:12px;color:var(--muted);font-weight:600}
+.up{color:var(--ok);font-weight:700}.dn{color:var(--accent);font-weight:700}
 .btable{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
 .btable td,.btable th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}
 .btable .x{border:0;background:none;color:var(--muted);cursor:pointer}
@@ -228,6 +254,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
 <nav class="tabs"><div class="in">
   <button data-tab="workout" class="on">Workout</button>
   <button data-tab="streak">Streak</button>
+  <button data-tab="data">Data</button>
   <button data-tab="muscles">Muscles</button>
   <button data-tab="library">Library</button>
   <button data-tab="diet">Diet</button>
@@ -270,6 +297,33 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   <div class="box"><h3>Backup</h3>
     Your streak is saved in this browser only. Copy a backup now and then (paste it into Notes/WhatsApp), so you never lose it if you clear your browser or change phones.
     <div class="row"><button class="ghost" id="bkCopy">Copy backup</button><button class="ghost" id="bkLoad">Restore from backup</button></div></div>
+</section>
+
+<section id="data">
+  <div class="box"><h3>📝 Daily check-in</h3>
+    <p class="sub" style="margin:0 0 6px">30 seconds a day. Fill what you know, skip the rest. Best time: after breakfast (sleep + weight) and before bed (steps, food, water).</p>
+    <div class="dgrid">
+      <label>Date<input type="date" id="dDate"></label>
+      <label>Sleep (hours)<input type="number" inputmode="decimal" step="0.25" min="0" max="14" id="dSleep" placeholder="7.5"></label>
+      <label>Morning weight (kg)<input type="number" inputmode="decimal" step="0.1" id="dW" placeholder="64.0"></label>
+      <label>Steps<input type="number" inputmode="numeric" step="100" min="0" id="dSteps" placeholder="9000"></label>
+      <label>Protein (g)<input type="number" inputmode="numeric" min="0" id="dProt" placeholder="150"></label>
+      <label>Calories (kcal)<input type="number" inputmode="numeric" min="0" id="dKcal" placeholder="2000"></label>
+      <label>Water (litres)<input type="number" inputmode="decimal" step="0.25" min="0" id="dWater" placeholder="3"></label>
+    </div>
+    <div class="dfield">Energy today (1 = dead, 5 = great)<div class="seg" id="dEnergy"></div></div>
+    <div class="dfield">Muscle soreness (1 = none, 5 = very sore)<div class="seg" id="dSore"></div></div>
+    <div class="dfield">Diet<div class="seg" id="dDiet"></div></div>
+    <div class="dfield">Notes (pain, missed meal, felt strong, PR…)<input class="dnote" id="dNote" placeholder="Optional"></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="dbtn pri" id="dSave" style="flex:1">Save check-in</button></div>
+  </div>
+  <div class="box"><div class="wknav"><button id="wkPrev">‹</button><b id="wkTitle"></b><button id="wkNext">›</button></div>
+    <div id="wkReport"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="dbtn pri" id="wkCopy">📋 Copy week report (paste to Claude)</button>
+      <button class="dbtn" id="csvDaily">⬇ Daily data CSV</button>
+      <button class="dbtn" id="csvLift">⬇ Lifts CSV</button>
+    </div></div>
 </section>
 
 <section id="muscles">
@@ -431,7 +485,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   <div class="mh"><span>🎵 Gym music <small style="font-weight:400;color:var(--muted)">· screen stays on</small></span><button id="mMin">▼ Hide</button><button id="mStop">✕ Stop</button></div>
 </div>
 <button class="mpill" id="mPill" hidden>🎵 Music ▲</button>
-<footer><b id="appVer">Version 2026-12-10b</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-12-10c</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
@@ -571,7 +625,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const get=k=>S[k]||{};
 const set=(k,v)=>{S[k]={...get(k),...v};save();renderReview()};
-S._log=S._log||{}; S._ticks=S._ticks||{}; S._body=S._body||[]; S._lift=S._lift||{};
+S._log=S._log||{}; S._ticks=S._ticks||{}; S._body=S._body||[]; S._lift=S._lift||{}; S._daily=S._daily||{};
 // new plan (2026-12-10; was 2026-11-30): old 👍/👎 notes and ticks pointed at the old exercise slots, so clear them once. Streak/log/body are kept.
 const PLAN=6;
 if(S._plan!==PLAN){Object.keys(S).forEach(k=>{if(k[0]!=="_")delete S[k]});S._ticks={};delete S._gym;S._plan=PLAN;save();}
@@ -603,6 +657,7 @@ document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.tab));
   if(b.dataset.tab==="review")renderReview();
+  if(b.dataset.tab==="data")renderData();
   window.scrollTo(0,0);
 });
 
@@ -777,9 +832,154 @@ document.getElementById("bkCopy").onclick=()=>{const txt="VTAPER-BACKUP:"+JSON.s
 document.getElementById("bkLoad").onclick=()=>{const txt=prompt("Paste your backup here:"); if(!txt)return;
   try{const o=JSON.parse(txt.replace(/^VTAPER-BACKUP:/,"")); if(typeof o!=="object"||!o)throw 0;
     if(!confirm("Replace your current streak and notes with this backup?"))return;
-    S=o;S._start=S._start||Object.keys(S._log||{}).sort()[0]||todayS;S._log=S._log||{};S._ticks=S._ticks||{};S._body=S._body||[];S._lift=S._lift||{};save();renderStreak();renderDay();renderReview();toast("Backup restored ✅");}
+    S=o;S._start=S._start||Object.keys(S._log||{}).sort()[0]||todayS;S._log=S._log||{};S._ticks=S._ticks||{};S._body=S._body||[];S._lift=S._lift||{};S._daily=S._daily||{};save();renderStreak();renderDay();renderReview();toast("Backup restored ✅");}
   catch(e){toast("That doesn't look like a valid backup")}};
 document.getElementById("streakPill").onclick=()=>{goTab("streak");renderStreak();window.scrollTo(0,0)};
+
+// ---- data tab: daily check-in + weekly report ----
+const SEG={dEnergy:[1,2,3,4,5],dSore:[1,2,3,4,5],dDiet:["on","mostly","off"]};
+const SEGL={on:"✅ On plan",mostly:"🟡 Mostly",off:"❌ Off"};
+let dSel={}, wkOff=0;
+const $=id=>document.getElementById(id);
+const num=v=>{const x=parseFloat(v);return isNaN(x)?null:x};
+const DF={dSleep:"sleep",dW:"w",dSteps:"steps",dProt:"prot",dKcal:"kcal",dWater:"water"};
+function segRender(){Object.keys(SEG).forEach(k=>{$(k).innerHTML=SEG[k].map(v=>`<button data-v="${v}" class="${dSel[k]==v?"on":""}">${SEGL[v]||v}</button>`).join("");
+  $(k).querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;dSel[k]=dSel[k]===v?null:v;segRender()})})}
+function dLoad(){const d=$("dDate").value||todayS, r=S._daily[d]||{};
+  Object.keys(DF).forEach(k=>$(k).value=r[DF[k]]??"");$("dNote").value=r.note||"";
+  dSel={dEnergy:r.energy??null,dSore:r.sore??null,dDiet:r.diet??null};segRender();}
+$("dDate").value=todayS; $("dDate").onchange=dLoad;
+$("dSave").onclick=()=>{const d=$("dDate").value||todayS;if(d>todayS){toast("That day hasn't happened yet");return}
+  const r={};Object.keys(DF).forEach(k=>{const v=num($(k).value);if(v!=null)r[DF[k]]=v});
+  if(dSel.dEnergy)r.energy=dSel.dEnergy;if(dSel.dSore)r.sore=dSel.dSore;if(dSel.dDiet)r.diet=dSel.dDiet;
+  const n=$("dNote").value.trim();if(n)r.note=n;
+  if(!Object.keys(r).length){toast("Fill at least one thing first");return}
+  S._daily[d]=r;save();toast("Check-in saved ✅");renderWeek();};
+
+const e1rm=x=>x&&x.kg>0&&x.r>0?x.kg*(1+x.r/30):0;
+const avg=a=>{a=a.filter(v=>v!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+const f1=v=>v==null?"–":(Math.round(v*10)/10).toLocaleString();
+const f0=v=>v==null?"–":Math.round(v).toLocaleString();
+let PLANSETS=null; const planSets=()=>{if(PLANSETS)return PLANSETS;PLANSETS={}; DAYS.forEach(D=>D.d!=="Sat"&&(D.items||[]).forEach(it=>{if(!Array.isArray(it))return;const n=setsOf(it[1]),m=(M[it[0]]||[])[0];if(m&&n)PLANSETS[m]=(PLANSETS[m]||0)+n}));return PLANSETS;};
+function weekStats(off){
+  const mon=addDays(mondayOf(TODAY),7*off), days=[...Array(7)].map((_,i)=>ds(addDays(mon,i))), d0=days[0], d6=days[6];
+  const D=days.map(d=>S._daily[d]||{});
+  const bodyW=S._body.filter(r=>r.d>=d0&&r.d<=d6&&r.w!=null).map(r=>r.w);
+  const wts=[...D.map(r=>r.w).filter(v=>v!=null),...bodyW];
+  const waistIn=S._body.filter(r=>r.d<=d6&&r.waist!=null).sort((a,b)=>a.d<b.d?-1:1), waist=waistIn.filter(r=>r.d>=d0).pop()||null, waistPrev=waistIn.filter(r=>r.d<d0).pop()||null;
+  const lifts=[]; let sets=0, vol=0; const mus={};
+  Object.keys(S._lift).forEach(id=>{const L=S._lift[id], wk=days.filter(d=>L[d]).flatMap(d=>(L[d]||[]).filter(Boolean)); if(!wk.length||!E[id])return;
+    const best=wk.reduce((a,x)=>e1rm(x)>e1rm(a)?x:a,wk[0]), prior=Object.keys(L).filter(d=>d<d0).flatMap(d=>(L[d]||[]).filter(Boolean)), pb=Math.max(0,...prior.map(e1rm));
+    const v=wk.reduce((a,x)=>a+(x.kg||0)*(x.r||0),0); sets+=wk.length; vol+=v; const m=(M[id]||[])[0]; if(m)mus[m]=(mus[m]||0)+wk.length;
+    lifts.push({id,n:E[id].n,best,sets:wk.length,chg:pb&&e1rm(best)?(e1rm(best)-pb)/pb:null,first:!prior.length});});
+  lifts.sort((a,b)=>(b.chg??-9)-(a.chg??-9));
+  return {days,d0,d6,D,trained:days.slice(0,5).filter(d=>S._log[d]).length,sat:!!S._log[days[5]],
+    sleep:avg(D.map(r=>r.sleep)),steps:avg(D.map(r=>r.steps)),prot:avg(D.map(r=>r.prot)),kcal:avg(D.map(r=>r.kcal)),water:avg(D.map(r=>r.water)),
+    energy:avg(D.map(r=>r.energy)),sore:avg(D.map(r=>r.sore)),dietOn:D.filter(r=>r.diet==="on").length,dietN:D.filter(r=>r.diet).length,
+    checkins:D.filter(r=>Object.keys(r).length).length,w:avg(wts),waist,waistPrev,lifts,sets,vol,mus,
+    future:days.map(d=>d>todayS)};
+}
+function insights(W,P){
+  const out=[], good=[];
+  const doneDays=W.days.slice(0,5).filter(d=>d<=todayS).length;
+  if(W.trained<doneDays)out.push(`🏋️ <b>${doneDays-W.trained} gym day${doneDays-W.trained>1?"s":""} missed.</b> Consistency beats intensity. A short 40-min session still counts.`);
+  else if(doneDays)good.push(`🏋️ Every gym day so far: ${W.trained}/${doneDays}${W.sat?" + Saturday pump":""}.`);
+  if(W.sleep!=null){if(W.sleep<7)out.push(`😴 <b>Sleep ${f1(W.sleep)} h average.</b> Under 7 h, you lose more muscle and less fat on a diet, and hunger goes up. Lights out by 10:30 PM.`);else good.push(`😴 Sleep ${f1(W.sleep)} h: good.`);}
+  if(W.steps!=null){if(W.steps<8000)out.push(`🚶 <b>Steps ${f0(W.steps)} a day.</b> Aim for 8,000–10,000. A 15-min walk after lunch is about 1,500.`);else good.push(`🚶 Steps ${f0(W.steps)}: good.`);}
+  if(W.prot!=null){if(W.prot<135)out.push(`🍗 <b>Protein ${f0(W.prot)} g.</b> Target 145–150 g. Add 2 boiled eggs or a second scoop of whey.`);else good.push(`🍗 Protein ${f0(W.prot)} g: on target.`);}
+  if(W.dietN>=3&&W.dietOn/W.dietN<0.7)out.push(`🍽️ <b>Diet on plan ${W.dietOn}/${W.dietN} days.</b> Fat loss mostly happens in the kitchen. Find the one meal that keeps going off plan and fix only that.`);
+  if(W.w!=null&&P.w!=null){const pct=(W.w-P.w)/P.w*100;
+    if(pct<-1)out.push(`⚖️ <b>Weight down ${f1(-pct)}% in a week: too fast.</b> You'll lose muscle. Add ~150 kcal (the banana + half roti back).`);
+    else if(pct<=-0.25)good.push(`⚖️ Weight down ${f1(P.w-W.w)} kg (${f1(-pct)}%/week): perfect fat-loss speed.`);
+    else if(W.waist&&W.waistPrev&&W.waist.waist<W.waistPrev.waist)good.push(`📏 Scale flat but waist down ${f1(W.waistPrev.waist-W.waist.waist)} cm: that's recomposition. Losing fat and building muscle. Change nothing.`);
+    else out.push(`⚖️ <b>Weight ${pct>0?"up":"flat"} (${pct>0?"+":""}${f1(W.w-P.w)} kg).</b> One week can be water. If it's flat 2 weeks in a row with no waist change: +2,000 steps a day, or −150 kcal.`);}
+  const ups=W.lifts.filter(l=>l.chg!=null&&l.chg>0.005).length, downs=W.lifts.filter(l=>l.chg!=null&&l.chg<-0.03).length;
+  if(ups)good.push(`💪 ${ups} lift${ups>1?"s":""} got stronger. That's muscle being built, even on a diet.`);
+  if(downs>=3&&downs>ups||(W.energy!=null&&W.energy<=2.5)||(W.sore!=null&&W.sore>=4))out.push(`🔋 <b>Signs of fatigue</b> (${[downs>=3?downs+" lifts weaker":"",W.energy!=null&&W.energy<=2.5?"low energy":"",W.sore!=null&&W.sore>=4?"very sore":""].filter(Boolean).join(", ")}). Next week: stop every set 2 reps short, skip Saturday, sleep more. If it lasts 2 weeks, take the easy week early.`);
+  if(W.checkins<4&&W.days.filter(d=>d<=todayS).length>=4)out.push(`📝 Only ${W.checkins} check-in${W.checkins===1?"":"s"} this week. The more days you log, the better this report gets.`);
+  return {out,good};
+}
+// one-series bar chart: values per day, dashed goal line, hover tooltip
+function barChart(title,unit,vals,goal,labels,lowIsBad=true,short=l=>l.slice(0,1)){
+  const Wd=320,H=120,pt=14,pb=18,max=Math.max(goal||0,...vals.filter(v=>v!=null))*1.1||1, bw=28, step=Wd/vals.length;
+  const y=v=>H-pb-(v/max)*(H-pt-pb);
+  let g=`<line class="base" x1="0" x2="${Wd}" y1="${H-pb}" y2="${H-pb}"/>`;
+  if(goal)g+=`<line class="goal" x1="0" x2="${Wd}" y1="${y(goal)}" y2="${y(goal)}"/><text x="${Wd}" y="${y(goal)-3}" text-anchor="end">goal ${goal.toLocaleString()}</text>`;
+  vals.forEach((v,i)=>{const x=i*step+(step-bw)/2;
+    if(v!=null&&v>0){const top=y(v),h=H-pb-top,r=Math.min(4,h);
+      g+=`<path class="bar${goal&&lowIsBad&&v<goal?" low":""}" d="M${x},${H-pb}V${top+r}Q${x},${top} ${x+r},${top}H${x+bw-r}Q${x+bw},${top} ${x+bw},${top+r}V${H-pb}Z"/>`;}
+    g+=`<rect class="hit" x="${i*step}" y="0" width="${step}" height="${H}"><title>${labels[i]}: ${v==null?"no data":v.toLocaleString()+" "+unit}</title></rect>`;
+    g+=`<text x="${i*step+step/2}" y="${H-4}" text-anchor="middle">${short(labels[i])}</text>`;});
+  const a=avg(vals);
+  return `<div class="chart"><h4>${title}</h4><small>avg ${a==null?"–":(a>=100?Math.round(a):Math.round(a*10)/10).toLocaleString()+" "+unit}</small><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${title} per day">${g}</svg></div>`;
+}
+function lineChart(title,unit,pts){ // pts=[{label,v}]
+  const ok=pts.filter(p=>p.v!=null); if(ok.length<2)return `<div class="chart"><h4>${title}</h4><small>Needs 2+ weeks of data</small></div>`;
+  const Wd=320,H=120,pt=14,pb=18,lo=Math.min(...ok.map(p=>p.v)),hi=Math.max(...ok.map(p=>p.v)),pad=Math.max(.3,(hi-lo)*.15),mn=lo-pad,mx=hi+pad,step=Wd/pts.length;
+  const X=i=>i*step+step/2, Y=v=>H-pb-(v-mn)/(mx-mn)*(H-pt-pb);
+  let d="",g=`<line class="base" x1="0" x2="${Wd}" y1="${H-pb}" y2="${H-pb}"/>`;
+  pts.forEach((p,i)=>{if(p.v!=null)d+=(d?"L":"M")+X(i)+","+Y(p.v);});
+  g+=`<path class="ln" d="${d}"/>`;
+  pts.forEach((p,i)=>{if(p.v!=null)g+=`<circle class="dot" cx="${X(i)}" cy="${Y(p.v)}" r="4"/>`;
+    g+=`<rect class="hit" x="${i*step}" y="0" width="${step}" height="${H}"><title>Week of ${p.label}: ${p.v==null?"no data":(Math.round(p.v*10)/10)+" "+unit}</title></rect><text x="${X(i)}" y="${H-4}" text-anchor="middle">${p.label.split(" ")[0]}</text>`;});
+  const l=ok[ok.length-1].v-ok[0].v;
+  return `<div class="chart"><h4>${title}</h4><small>${l>0?"+":""}${Math.round(l*10)/10} ${unit} over ${ok.length} weeks</small><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${title} by week">${g}</svg></div>`;
+}
+const wkLabel=d=>new Date(d+"T12:00").toLocaleDateString(undefined,{day:"numeric",month:"short"});
+function renderWeek(){
+  const W=weekStats(wkOff), P=weekStats(wkOff-1), I=insights(W,P);
+  $("wkTitle").textContent=`${wkOff===0?"This week":wkOff===-1?"Last week":"Week of "+wkLabel(W.d0)} · ${wkLabel(W.d0)}–${wkLabel(W.d6)}`;
+  $("wkNext").disabled=wkOff>=0;
+  const dl=W.days.map(d=>new Date(d+"T12:00").toLocaleDateString(undefined,{weekday:"short"}));
+  const pick=k=>W.D.map((r,i)=>W.future[i]?null:r[k]??null);
+  const vchg=P.vol?(W.vol-P.vol)/P.vol*100:null;
+  const trend=[...Array(8)].map((_,i)=>{const s=weekStats(wkOff-7+i);return {label:wkLabel(s.d0),w:s.w,vol:s.vol||null}});
+  let h=`<div class="sgrid">
+    <div class="sbox big"><b>${W.trained}/5${W.sat?"+1":""}</b><span>gym days</span></div>
+    <div class="sbox"><b>${f1(W.w)}</b><span>avg weight kg${W.w!=null&&P.w!=null?` <span class="${W.w<=P.w?"up":"dn"}">(${W.w-P.w>0?"+":""}${f1(W.w-P.w)})</span>`:""}</span></div>
+    <div class="sbox"><b>${W.waist?f1(W.waist.waist):"–"}</b><span>waist cm${W.waist&&W.waistPrev?` <span class="${W.waist.waist<=W.waistPrev.waist?"up":"dn"}">(${W.waist.waist-W.waistPrev.waist>0?"+":""}${f1(W.waist.waist-W.waistPrev.waist)})</span>`:""}</span></div>
+    <div class="sbox"><b>${W.sets}</b><span>sets logged${vchg!=null?` · volume <span class="${vchg>=0?"up":"dn"}">${vchg>0?"+":""}${Math.round(vchg)}%</span>`:""}</span></div></div>`;
+  h+=`<h3 style="margin:16px 0 6px">What to do next week</h3><ul class="ins">${I.out.map(x=>`<li>${x}</li>`).join("")||"<li>✅ <b>All green. Change nothing.</b> This is what progress looks like.</li>"}</ul>`;
+  if(I.good.length)h+=`<details><summary class="sub">What went well (${I.good.length})</summary><ul class="ins">${I.good.map(x=>`<li>${x}</li>`).join("")}</ul></details>`;
+  h+=`<h3 style="margin:16px 0 6px">Daily habits</h3><div class="charts">
+    ${barChart("Sleep","h",pick("sleep"),7,dl)}${barChart("Steps","steps",pick("steps"),8000,dl)}
+    ${barChart("Protein","g",pick("prot"),145,dl)}${barChart("Energy","/ 5",pick("energy"),0,dl)}</div>
+    <p class="sub">Lighter bars are under the goal. Hover or tap a bar for the number. Calories ${f0(W.kcal)} · water ${f1(W.water)} L · soreness ${f1(W.sore)}/5 · diet on plan ${W.dietOn}/${W.dietN||0} days.</p>`;
+  h+=`<h3 style="margin:16px 0 6px">8-week trend</h3><div class="charts">${lineChart("Average weight","kg",trend.map(t=>({label:t.label,v:t.w})))}${barChart("Training volume (kg × reps)","kg",trend.map(t=>t.vol),0,trend.map(t=>t.label),false,l=>l.split(" ")[0])}</div>`;
+  if(W.lifts.length){h+=`<h3 style="margin:16px 0 6px">Strength (best set this week)</h3><table class="ltable"><tr><th>Exercise</th><th>Best set</th><th>vs before</th></tr>${W.lifts.map(l=>`<tr><td>${l.n}</td><td>${l.best.kg!=null?l.best.kg+" kg × ":""}${l.best.r??"?"}</td><td>${l.first?"first time":l.chg==null?"–":l.chg>0.005?`<span class="up">▲ ${Math.round(l.chg*100)}%${l.chg>0.005?" PR":""}</span>`:l.chg<-0.03?`<span class="dn">▼ ${Math.round(-l.chg*100)}%</span>`:"same"}</td></tr>`).join("")}</table>
+    <p class="sub">"vs before" compares your estimated 1-rep max (weight × reps combined) with your best ever before this week. PR = personal record.</p>`;}
+  else h+=`<p class="sub">No lifts logged this week. Type kg + reps after each set in Gym mode and they show up here.</p>`;
+  const PS=planSets(), mk=Object.keys(PS).filter(m=>PS[m]>=3);
+  if(W.sets)h+=`<h3 style="margin:16px 0 6px">Sets per muscle (logged / planned)</h3><table class="ltable"><tr><th>Muscle</th><th>Sets</th></tr>${mk.map(m=>`<tr><td>${MN[m]}</td><td>${W.mus[m]||0} / ${PS[m]}</td></tr>`).join("")}</table>`;
+  const notes=W.days.map((d,i)=>W.D[i].note?`<li><b>${dl[i]}:</b> ${W.D[i].note.replace(/</g,"&lt;")}</li>`:"").join("");
+  if(notes)h+=`<h3 style="margin:16px 0 6px">Your notes</h3><ul class="ins">${notes}</ul>`;
+  $("wkReport").innerHTML=h;
+}
+function weekText(){
+  const W=weekStats(wkOff),P=weekStats(wkOff-1),I=insights(W,P),strip=x=>x.replace(/<[^>]+>/g,"");
+  const dl=W.days.map(d=>new Date(d+"T12:00").toLocaleDateString(undefined,{weekday:"short"}));
+  const L=[`V-Taper week report: ${wkLabel(W.d0)} – ${wkLabel(W.d6)} (week ${Math.max(1,Math.floor((new Date(W.d0)-new Date(mondayOf(new Date((S._start||W.d0)+"T12:00"))))/6048e5)+1)} of plan)`,
+    `Gym: ${W.trained}/5${W.sat?" + Saturday pump":""}`,
+    `Averages: sleep ${f1(W.sleep)} h · steps ${f0(W.steps)} · protein ${f0(W.prot)} g · calories ${f0(W.kcal)} · water ${f1(W.water)} L · energy ${f1(W.energy)}/5 · soreness ${f1(W.sore)}/5 · diet on plan ${W.dietOn}/${W.dietN} days · ${W.checkins} check-ins`,
+    `Weight avg ${f1(W.w)} kg${W.w!=null&&P.w!=null?` (${W.w-P.w>0?"+":""}${f1(W.w-P.w)} vs last week)`:""} · waist ${W.waist?f1(W.waist.waist)+" cm":"–"}${W.waist&&W.waistPrev?` (${W.waist.waist-W.waistPrev.waist>0?"+":""}${f1(W.waist.waist-W.waistPrev.waist)})`:""}`,
+    `Training: ${W.sets} sets, ${f0(W.vol)} kg volume${P.vol?` (${W.vol>=P.vol?"+":""}${Math.round((W.vol-P.vol)/P.vol*100)}% vs last week)`:""}`,
+    "","Daily: "+W.days.map((d,i)=>{const r=W.D[i];return Object.keys(r).length?`${dl[i]} sleep ${r.sleep??"–"} steps ${r.steps??"–"} prot ${r.prot??"–"} kcal ${r.kcal??"–"} energy ${r.energy??"–"} sore ${r.sore??"–"} diet ${r.diet??"–"}${r.w!=null?" wt "+f1(r.w):""}${S._log[d]?" [trained]":""}`:null}).filter(Boolean).join(" | ")];
+  if(W.lifts.length){L.push("","Lifts (best set · vs previous best est. 1RM):");W.lifts.forEach(l=>L.push(`- ${l.n}: ${l.best.kg??"?"} kg × ${l.best.r??"?"}, ${l.sets} sets · ${l.first?"first time":l.chg==null?"–":(l.chg>0?"+":"")+Math.round(l.chg*100)+"%"}`));}
+  if(W.sets)L.push("","Sets per muscle (logged/planned): "+Object.keys(planSets()).map(m=>`${MN[m]} ${W.mus[m]||0}/${planSets()[m]}`).join(", "));
+  const notes=W.days.map((d,i)=>W.D[i].note?`${dl[i]}: ${W.D[i].note}`:null).filter(Boolean); if(notes.length)L.push("","Notes: "+notes.join(" | "));
+  L.push("","App's suggestions: "+(I.out.map(strip).join(" / ")||"all green"));
+  return L.join("\n");
+}
+$("wkPrev").onclick=()=>{wkOff--;renderWeek()}; $("wkNext").onclick=()=>{if(wkOff<0){wkOff++;renderWeek()}};
+$("wkCopy").onclick=()=>{const t=weekText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Week report copied. Paste it to Claude.")).catch(()=>prompt("Copy this:",t))};
+function csvDl(name,rows){const esc=v=>v==null?"":/[",\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v;
+  const blob=new Blob([rows.map(r=>r.map(esc).join(",")).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$("csvDaily").onclick=()=>{const ds_=[...new Set([...Object.keys(S._daily),...Object.keys(S._log),...S._body.map(r=>r.d)])].sort();
+  csvDl("vtaper-daily.csv",[["date","trained","sleep_h","steps","weight_kg","protein_g","kcal","water_l","energy","soreness","diet","waist_cm","note"],
+    ...ds_.map(d=>{const r=S._daily[d]||{},b=S._body.find(x=>x.d===d)||{};return [d,S._log[d]?1:0,r.sleep,r.steps,r.w??b.w,r.prot,r.kcal,r.water,r.energy,r.sore,r.diet,b.waist,r.note]})])};
+$("csvLift").onclick=()=>{const rows=[["date","exercise","set","kg","reps"]];Object.keys(S._lift).forEach(id=>Object.keys(S._lift[id]).forEach(d=>(S._lift[id][d]||[]).forEach((x,i)=>{if(x)rows.push([d,E[id]?E[id].n:id,i+1,x.kg,x.r])})));
+  rows.splice(1,rows.length,...rows.slice(1).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0));csvDl("vtaper-lifts.csv",rows)};
+function renderData(){dLoad();renderWeek()}
 
 // ---- update button (home-screen apps on iPhone have no refresh) ----
 document.getElementById("updBtn").onclick=async()=>{
@@ -941,8 +1141,9 @@ function gymRender(){
       <p class="gset">${G.summary.sets} sets in ${G.summary.mins} min</p>
       <div class="sgrid" style="grid-template-columns:1fr 1fr"><div class="sbox big"><b>${streakNow()}</b><span>day streak 🔥</span></div><div class="sbox"><b>${bestStreak()}</b><span>best streak</span></div></div>
       <div class="gopt" style="margin-top:12px"><span>🥛 Now: shake + creatine within the hour. Breakfast at 9:30.</span></div>
+      <button class="gbtn" id="gCheck" style="background:var(--card);color:var(--ink)">📝 Fill today's check-in</button>
       <button class="gbtn ok" id="gClose">Done</button>`;
-    gEl("gClose").onclick=gymClose; return;
+    gEl("gClose").onclick=gymClose; gEl("gCheck").onclick=()=>{gymClose();goTab("data");renderData();window.scrollTo(0,0)}; return;
   }
   const st=G.steps[G.i], e=E[st.id];
   if(G.phase==="rest"){
@@ -1074,7 +1275,7 @@ renderDays();renderDay();renderReview();renderLib();renderStreak();
  let seen=false; try{seen=localStorage.getItem("vtaper-tip")==="x"}catch(e){}
  if(ios&&!standalone&&!seen)document.getElementById("installTip").hidden=false;
  document.getElementById("tipX").onclick=()=>{document.getElementById("installTip").hidden=true;try{localStorage.setItem("vtaper-tip","x")}catch(e){}};}
-{const h=location.hash.slice(1).toLowerCase(); if(h==="muscles"){goTab("muscles");showMuscle("shoulders")} if(h==="streak")goTab("streak"); if(h.startsWith("lib")){goTab("library");renderLib(h.split("-")[1]||undefined)}}
+{const h=location.hash.slice(1).toLowerCase(); if(h==="muscles"){goTab("muscles");showMuscle("shoulders")} if(h==="streak")goTab("streak"); if(h==="data"){goTab("data");renderData()} if(h.startsWith("lib")){goTab("library");renderLib(h.split("-")[1]||undefined)}}
 </script>
 </body>
 </html>
