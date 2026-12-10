@@ -139,6 +139,23 @@ section{display:none} section.on{display:block}
 .chart .ln{fill:none;stroke:var(--accent);stroke-width:2}.chart .dot{fill:var(--accent);stroke:var(--card);stroke-width:2}
 .chart .hit{fill:transparent}
 .ins li{margin:4px 0}
+.howgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media (max-width:640px){.howgrid{grid-template-columns:repeat(2,1fr)}}
+.howfig{margin:0;background:var(--bg);border-radius:12px;padding:6px;text-align:center}
+.howfig svg{width:100%;height:auto;display:block}
+.howfig figcaption{font-size:12px;color:var(--muted);line-height:1.35;padding:2px 4px 4px}
+.howfig figcaption b{color:var(--ink);font-size:13px}
+.howfig .fb{fill:var(--heat0)}
+.howfig .fl{stroke:var(--heat2);stroke-width:13;stroke-linecap:round;fill:none}
+.howfig .fh{fill:var(--heat2)}
+.howfig .fa{fill:var(--heat4)}
+.howfig .fn{fill:var(--accent);font-weight:800;font-size:16px}
+.howfig .ft{fill:var(--muted);font-size:10px}
+.howfig .fg{stroke:var(--muted);stroke-dasharray:3 3;stroke-width:1}
+.howfig .fg2{stroke:var(--accent);stroke-width:2;fill:none}
+.howfig .fz{stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+.howfig .ftape{fill:none;stroke:var(--warn);stroke-width:3}
+.howfig .ftape2{fill:none;stroke:var(--warn);stroke-width:3;stroke-linecap:round}
 .ltable{width:100%;border-collapse:collapse;font-size:14px}
 .ltable td,.ltable th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}
 .ltable th{font-size:12px;color:var(--muted);font-weight:600}
@@ -306,6 +323,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
       <li><b>Arm (flexed):</b> see the 💪 steps below.</li>
       <li><b>V-taper ratio = shoulders ÷ waist.</b> Most people are around 1.3. A clear V is 1.45+. The "golden ratio" physique is 1.6. Both sides of the V help: shoulders up, waist down.</li></ul></details>
     <details style="margin-top:6px"><summary class="sub">💪 How to flex and measure your arm</summary>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs></svg><div class="howgrid"><figure class="howfig"><svg viewBox="0 0 160 140" role="img" aria-label="Arm out"><text x="6" y="16" class="fn">1</text><circle cx="100" cy="34" r="14" class="fb"/><rect x="94" y="46" width="12" height="10" rx="3" class="fb"/><path class="fb" d="M78 56h44q8 0 8 9l-6 62q-1 6-7 6h-34q-6 0-7-6l-6-62q0-9 8-9z"/><path class="fl" d="M131 64q8 28 7 56"/><circle cx="138" cy="124" r="6" class="fh"/><path class="fl" d="M78 62H18"/><circle cx="12" cy="62" r="7" class="fh"/><path class="fg" d="M8 72h70" /><text x="22" y="84" class="ft">shoulder height</text></svg><figcaption><b>Arm out</b><br>Right arm straight out to the side, level with your shoulder.</figcaption></figure><figure class="howfig"><svg viewBox="0 0 160 140" role="img" aria-label="Bend the elbow"><text x="6" y="16" class="fn">2</text><circle cx="100" cy="34" r="14" class="fb"/><rect x="94" y="46" width="12" height="10" rx="3" class="fb"/><path class="fb" d="M78 56h44q8 0 8 9l-6 62q-1 6-7 6h-34q-6 0-7-6l-6-62q0-9 8-9z"/><path class="fl" d="M131 64q8 28 7 56"/><circle cx="138" cy="124" r="6" class="fh"/><path class="fl" d="M78 62H44"/><path class="fl" d="M44 62V28"/><circle cx="44" cy="22" r="8" class="fh"/><path class="fg2" d="M30 52q-6-14 6-22" marker-end="url(#ah)"/></svg><figcaption><b>Bend the elbow</b><br>Fist comes up toward your head. Upper arm stays level.</figcaption></figure><figure class="howfig"><svg viewBox="0 0 160 140" role="img" aria-label="Turn fist + squeeze"><text x="6" y="16" class="fn">3</text><circle cx="100" cy="34" r="14" class="fb"/><rect x="94" y="46" width="12" height="10" rx="3" class="fb"/><path class="fb" d="M78 56h44q8 0 8 9l-6 62q-1 6-7 6h-34q-6 0-7-6l-6-62q0-9 8-9z"/><path class="fl" d="M131 64q8 28 7 56"/><circle cx="138" cy="124" r="6" class="fh"/><path class="fl" d="M78 62H44"/><path class="fl" d="M44 62V28"/><circle cx="44" cy="22" r="8" class="fh"/><ellipse cx="60" cy="55" rx="11" ry="7" class="fa"/><path class="fg2" d="M32 14q12-10 24 0" marker-end="url(#ah)"/><path class="fz" d="M54 40l-3-6M62 39l0-7M70 40l3-6"/></svg><figcaption><b>Turn fist + squeeze</b><br>Turn the fist toward your face and squeeze as hard as you can.</figcaption></figure><figure class="howfig"><svg viewBox="0 0 160 140" role="img" aria-label="Tape + read"><text x="6" y="16" class="fn">4</text><circle cx="100" cy="34" r="14" class="fb"/><rect x="94" y="46" width="12" height="10" rx="3" class="fb"/><path class="fb" d="M78 56h44q8 0 8 9l-6 62q-1 6-7 6h-34q-6 0-7-6l-6-62q0-9 8-9z"/><path class="fl" d="M131 64q8 28 7 56"/><circle cx="138" cy="124" r="6" class="fh"/><path class="fl" d="M78 62H44"/><path class="fl" d="M44 62V28"/><circle cx="44" cy="22" r="8" class="fh"/><ellipse cx="60" cy="55" rx="11" ry="7" class="fa"/><ellipse cx="60" cy="58" rx="4" ry="12" class="ftape"/><path class="ftape2" d="M58 70q-4 16-22 22"/><text x="6" y="106" class="ft">biggest part,</text><text x="6" y="117" class="ft">tape level</text></svg><figcaption><b>Tape + read</b><br>Tape around the biggest part of the bulge. Read it while still squeezing.</figcaption></figure></div>
       <b style="display:block;margin-top:8px">Flex</b><ol style="font-size:14px;margin:4px 0">
         <li>Stand tall. Raise your <b>right</b> arm out to the side until the elbow is at <b>shoulder height</b> (upper arm parallel to the floor).</li>
         <li>Bend the elbow so your fist comes up toward your head: the classic "show me your muscle" pose.</li>
@@ -320,11 +338,12 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
     </details>
     <div id="bList" style="overflow-x:auto"></div></div>
   <div class="box"><h3>Backup</h3>
-    Your streak is saved in this browser only. Copy a backup now and then (paste it into Notes/WhatsApp), so you never lose it if you clear your browser or change phones.
+    <b>All your data (streak, lifts, check-ins, food, measurements) is saved only on this phone, inside this app.</b> Nothing is uploaded anywhere. Copy a backup every Sunday and paste it into Notes or WhatsApp-to-yourself, so you never lose it if you clear Safari data, delete the home-screen icon, or change phones.
     <div class="row"><button class="ghost" id="bkCopy">Copy backup</button><button class="ghost" id="bkLoad">Restore from backup</button></div></div>
 </section>
 
 <section id="data">
+  <div id="bkNag"></div>
   <div class="box"><h3>📝 Daily check-in</h3>
     <p class="sub" style="margin:0 0 6px">30 seconds a day. Fill what you know, skip the rest. Best time: after breakfast (sleep + weight) and before bed (steps, food, water).</p>
     <div class="dgrid">
@@ -332,8 +351,8 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
       <label>Sleep (hours)<input type="number" inputmode="decimal" step="0.25" min="0" max="14" id="dSleep" placeholder="7.5"></label>
       <label>Morning weight (kg)<input type="number" inputmode="decimal" step="0.1" id="dW" placeholder="64.0"></label>
       <label>Steps<input type="number" inputmode="numeric" step="100" min="0" id="dSteps" placeholder="9000"></label>
-      <label>Protein (g)<input type="number" inputmode="numeric" min="0" id="dProt" placeholder="150"></label>
-      <label>Calories (kcal)<input type="number" inputmode="numeric" min="0" id="dKcal" placeholder="2000"></label>
+      <label>Protein (g) <small>auto from food log</small><input type="number" inputmode="numeric" min="0" id="dProt" placeholder="150"></label>
+      <label>Calories (kcal) <small>auto from food log</small><input type="number" inputmode="numeric" min="0" id="dKcal" placeholder="2000"></label>
       <label>Water (litres)<input type="number" inputmode="decimal" step="0.25" min="0" id="dWater" placeholder="3"></label>
     </div>
     <div class="dfield">Energy today (1 = dead, 5 = great)<div class="seg" id="dEnergy"></div></div>
@@ -348,6 +367,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
       <button class="dbtn pri" id="wkCopy">📋 Copy week report (paste to Claude)</button>
       <button class="dbtn" id="csvDaily">⬇ Daily data CSV</button>
       <button class="dbtn" id="csvLift">⬇ Lifts CSV</button>
+      <button class="dbtn" id="csvFood">⬇ Food CSV</button>
     </div></div>
 </section>
 
@@ -403,6 +423,18 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
 </section>
 
 <section id="diet">
+  <div class="box"><h3>🍽️ Food log: what I ate</h3>
+    <div class="dgrid" style="grid-template-columns:1fr 2fr"><label>Date<input type="date" id="fDate"></label><label>Search foods<input id="fSearch" placeholder="egg, burrito, roti…"></label></div>
+    <div id="fTot"></div>
+    <div id="fList"></div>
+    <div id="fChips" style="max-height:340px;overflow-y:auto;margin-top:6px"></div>
+    <details style="margin-top:8px"><summary class="sub">➕ Not in the list? Add your own food (it's saved for next time)</summary>
+      <div class="dgrid"><label>Name<input id="fcN" placeholder="e.g. Office canteen thali"></label><label>Calories (kcal)<input id="fcK" type="number" inputmode="numeric" placeholder="600"></label><label>Protein (g)<input id="fcP" type="number" inputmode="numeric" placeholder="20"></label></div>
+      <button class="dbtn" id="fCustom">Add food</button>
+      <p class="sub">Don't know the numbers? Check the packet label, or a menu's nutrition info, or ask Claude for an estimate.</p></details>
+    <div class="dfield" style="margin-top:8px">Anything else you ate or drank (free text, goes into the weekly report)<input class="dnote" id="fNote" placeholder="e.g. 2 bites of cake at office, extra rice at dinner"></div>
+    <p class="sub" style="margin:6px 0 0">Calories and protein from this log fill your daily check-in automatically. Numbers are estimates per serving. Use − / + for half or double portions.</p>
+  </div>
   <div class="total">
     <div><b>~2,000</b>kcal / day</div>
     <div><b>145–150 g</b>protein</div>
@@ -518,7 +550,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   <div class="mh"><span>🎵 Gym music <small style="font-weight:400;color:var(--muted)">· screen stays on</small></span><button id="mMin">▼ Hide</button><button id="mStop">✕ Stop</button></div>
 </div>
 <button class="mpill" id="mPill" hidden>🎵 Music ▲</button>
-<footer><b id="appVer">Version 2026-12-10e</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-12-10g</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
@@ -657,7 +689,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const get=k=>S[k]||{};
 const set=(k,v)=>{S[k]={...get(k),...v};save();renderReview()};
-S._log=S._log||{}; S._ticks=S._ticks||{}; S._body=S._body||[]; S._lift=S._lift||{}; S._daily=S._daily||{};
+S._log=S._log||{}; S._ticks=S._ticks||{}; S._body=S._body||[]; S._lift=S._lift||{}; S._daily=S._daily||{}; S._food=S._food||{}; S._foodNote=S._foodNote||{}; S._myfoods=S._myfoods||[];
 // new plan (2026-12-10; was 2026-11-30): old 👍/👎 notes and ticks pointed at the old exercise slots, so clear them once. Streak/log/body are kept.
 const PLAN=6;
 if(S._plan!==PLAN){Object.keys(S).forEach(k=>{if(k[0]!=="_")delete S[k]});S._ticks={};delete S._gym;S._plan=PLAN;save();}
@@ -690,6 +722,7 @@ document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.tab));
   if(b.dataset.tab==="review")renderReview();
   if(b.dataset.tab==="data")renderData();
+  if(b.dataset.tab==="diet")renderFood();
   window.scrollTo(0,0);
 });
 
@@ -872,14 +905,65 @@ document.getElementById("bAdd").onclick=()=>{
   S._body=S._body.filter(x=>x.d!==d); S._body.push(r); save(); renderBody();
   Object.keys(BIN).forEach(k=>document.getElementById(k).value="");toast("Check-in saved ✅");
 };
-document.getElementById("bkCopy").onclick=()=>{const txt="VTAPER-BACKUP:"+JSON.stringify(S);
+function renderBackupNag(){const el=document.getElementById("bkNag");if(!el)return;const last=S._lastBackup,days=last?Math.round((new Date(todayS)-new Date(last))/864e5):null,has=Object.keys(S._log).length+Object.keys(S._daily).length>3;
+  el.innerHTML=has&&(days==null||days>=7)?`<div class="box warn">💾 <b>${days==null?"You've never backed up your data.":`Last backup ${days} days ago.`}</b> All your data lives only on this phone. <button class="dbtn" id="bkNow" style="margin-left:6px">Copy backup now</button></div>`:"";
+  const b=document.getElementById("bkNow");if(b)b.onclick=()=>document.getElementById("bkCopy").click();}
+document.getElementById("bkCopy").onclick=()=>{S._lastBackup=todayS;save();setTimeout(renderBackupNag,50);const txt="VTAPER-BACKUP:"+JSON.stringify(S);
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Backup copied. Paste it somewhere safe.")).catch(()=>prompt("Copy this backup:",txt));};
 document.getElementById("bkLoad").onclick=()=>{const txt=prompt("Paste your backup here:"); if(!txt)return;
   try{const o=JSON.parse(txt.replace(/^VTAPER-BACKUP:/,"")); if(typeof o!=="object"||!o)throw 0;
     if(!confirm("Replace your current streak and notes with this backup?"))return;
-    S=o;S._start=S._start||Object.keys(S._log||{}).sort()[0]||todayS;S._log=S._log||{};S._ticks=S._ticks||{};S._body=S._body||[];S._lift=S._lift||{};S._daily=S._daily||{};save();renderStreak();renderDay();renderReview();toast("Backup restored ✅");}
+    S=o;S._start=S._start||Object.keys(S._log||{}).sort()[0]||todayS;S._log=S._log||{};S._ticks=S._ticks||{};S._body=S._body||[];S._lift=S._lift||{};S._daily=S._daily||{};S._food=S._food||{};S._foodNote=S._foodNote||{};S._myfoods=S._myfoods||[];save();renderStreak();renderDay();renderReview();toast("Backup restored ✅");}
   catch(e){toast("That doesn't look like a valid backup")}};
 document.getElementById("streakPill").onclick=()=>{goTab("streak");renderStreak();window.scrollTo(0,0)};
+
+// ---- food log: S._food[date] = [{k,n,kcal,p,q}], S._foodNote[date], S._myfoods = custom foods ----
+const KCAL_T=2050, PROT_T=150;
+const FOODS=[ // [key, name, kcal, protein g, group] — per serving, estimates
+ ["shake_new","My shake (new: 5+5 nuts, 1 tbsp PB)",575,43,"My day"],["lunch_new","My office lunch (new: 3 eggs + 3 whites, 1 sandwich, fruit)",560,40,"My day"],
+ ["eve_new","Evening tea + Greek yogurt",170,15,"My day"],["bowl_smart","Burrito bowl, ordered smart (double chicken, half rice)",650,50,"My day"],
+ ["preworkout","Banana + pre-workout + creatine",110,1,"My day"],
+ ["shake_old","My shake (old: 10+10 nuts, 2 tbsp PB)",755,48,"Old portions"],["lunch_old","Old lunch (4 eggs + 2 PB sandwiches)",760,42,"Old portions"],
+ ["bowl","Burrito bowl, regular",800,40,"Dinner orders"],["chixrice","Chicken fried rice (restaurant plate)",1000,35,"Dinner orders"],["grillrice","Grilled / tandoori chicken + plain rice",650,45,"Dinner orders"],
+ ["biryani","Chicken biryani (plate)",900,35,"Dinner orders"],["tikka","Chicken tikka (6 pcs) + 2 roti",550,45,"Dinner orders"],["butterchx","Butter chicken + 2 naan",1100,40,"Dinner orders"],
+ ["egg","Whole egg",72,6,"Basics"],["eggwhite","Egg white",17,4,"Basics"],["banana","Banana",105,1,"Basics"],["whey","Whey, 1 scoop",120,24,"Basics"],
+ ["milk","Toned milk, 250 ml",145,8,"Basics"],["milkfull","Full-cream milk, 250 ml",160,8,"Basics"],["pb","Peanut butter, 1 tbsp",95,4,"Basics"],
+ ["almond","Almonds, 10",70,3,"Basics"],["cashew","Cashews, 10",90,3,"Basics"],["bread","Bread slice (multigrain)",70,3,"Basics"],["pbsand","PB sandwich (2 slices + 1 tbsp)",235,10,"Basics"],
+ ["roti","Roti",100,3,"Basics"],["rice","Rice, 1 cup cooked",200,4,"Basics"],["dal","Dal, 1 bowl",150,9,"Basics"],["sabzi","Sabzi, 1 bowl",120,3,"Basics"],
+ ["chicken","Chicken breast, 100 g cooked",165,31,"Basics"],["paneer","Paneer, 100 g",265,18,"Basics"],["curd","Curd, 1 bowl",90,5,"Basics"],["greek","Greek yogurt, 150 g",115,14,"Basics"],
+ ["chana","Roasted chana, 30 g",110,6,"Basics"],["fruit","Fruit (apple / guava / orange)",80,1,"Basics"],["salad","Salad, 1 bowl",40,1,"Basics"],
+ ["tea","Tea with milk + sugar",60,2,"Drinks & snacks"],["coffee","Black coffee",5,0,"Drinks & snacks"],["coffeemilk","Coffee with milk + sugar",80,3,"Drinks & snacks"],
+ ["biscuit","Biscuits, 2",90,1,"Drinks & snacks"],["samosa","Samosa",260,4,"Drinks & snacks"],["coke","Soft drink, 330 ml",140,0,"Drinks & snacks"],
+ ["pizza","Pizza slice",285,12,"Drinks & snacks"],["burger","Chicken burger",450,25,"Drinks & snacks"],["maggi","Maggi, 1 pack",350,8,"Drinks & snacks"],
+ ["sweet","Indian sweet, 1 piece",150,2,"Drinks & snacks"],["beer","Beer, 330 ml",150,1,"Drinks & snacks"],
+];
+const FK={}; FOODS.forEach(f=>FK[f[0]]=f);
+const allFoods=()=>[...(S._myfoods||[]).map(f=>[f.k,f.n,f.kcal,f.p,"My foods"]),...FOODS];
+const fd=()=>document.getElementById("fDate").value||todayS;
+const foodTot=d=>(S._food[d]||[]).reduce((a,x)=>({kcal:a.kcal+x.kcal*x.q,p:a.p+x.p*x.q}),{kcal:0,p:0});
+function foodSync(d){const L=S._food[d]||[];if(!L.length)return;const t=foodTot(d);S._daily[d]={...(S._daily[d]||{}),kcal:Math.round(t.kcal),prot:Math.round(t.p)};}
+function fbar(v,t,unit,lab){const pct=Math.min(100,v/t*100),over=v>t*1.08;return `<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${lab}</b><span>${Math.round(v).toLocaleString()} / ${t.toLocaleString()} ${unit}${v<t?` · <small>${Math.round(t-v).toLocaleString()} left</small>`:over?` · <small class="dn">${Math.round(v-t).toLocaleString()} over</small>`:""}</span></div><div class="gprog" style="height:10px"><i style="width:${pct}%;${over?"background:var(--heat4)":""}"></i></div></div>`}
+function renderFood(){
+  const d=fd(), L=S._food[d]||[], t=foodTot(d), q=(document.getElementById("fSearch").value||"").toLowerCase().trim();
+  document.getElementById("fTot").innerHTML=fbar(t.kcal,KCAL_T,"kcal","Calories")+fbar(t.p,PROT_T,"g","Protein");
+  document.getElementById("fList").innerHTML=L.length?`<table class="ltable">${L.map((x,i)=>`<tr><td>${x.n}</td><td style="white-space:nowrap"><button class="dbtn fq" data-i="${i}" data-d="-0.5" style="padding:2px 8px">−</button> ${x.q} <button class="dbtn fq" data-i="${i}" data-d="0.5" style="padding:2px 8px">+</button></td><td style="white-space:nowrap">${Math.round(x.kcal*x.q)} kcal · ${Math.round(x.p*x.q)} g</td></tr>`).join("")}</table>`:`<p class="sub">Nothing logged for this day yet. Tap foods below.</p>`;
+  const F=allFoods().filter(f=>!q||f[1].toLowerCase().includes(q)), groups=[...new Set(F.map(f=>f[4]))];
+  document.getElementById("fChips").innerHTML=groups.map(g=>`<div class="circuit-label" style="margin:8px 0 4px">${g}</div><div class="chips">${F.filter(f=>f[4]===g).map(f=>`<button class="chip fadd" data-k="${f[0]}" title="${f[2]} kcal · ${f[3]} g protein">+ ${f[1]} <small>· ${f[2]} kcal · ${f[3]} g</small></button>`).join("")}</div>`).join("")||`<p class="sub">No match. Add it as your own food below.</p>`;
+  document.getElementById("fNote").value=(S._foodNote||{})[d]||"";
+  document.querySelectorAll(".fadd").forEach(b=>b.onclick=()=>{const f=allFoods().find(x=>x[0]===b.dataset.k);if(!f)return;const A=S._food[d]=S._food[d]||[],ex=A.find(x=>x.k===f[0]);
+    if(ex)ex.q+=1;else A.push({k:f[0],n:f[1],kcal:f[2],p:f[3],q:1});foodSync(d);save();renderFood();toast(`+ ${f[1]}`)});
+  document.querySelectorAll(".fq").forEach(b=>b.onclick=()=>{const A=S._food[d],x=A[+b.dataset.i];x.q=Math.round((x.q+ +b.dataset.d)*10)/10;
+    if(x.q<=0)A.splice(+b.dataset.i,1);if(!A.length){delete S._food[d];if(S._daily[d]){delete S._daily[d].kcal;delete S._daily[d].prot}}else foodSync(d);save();renderFood()});
+}
+document.getElementById("fDate").value=todayS;
+document.getElementById("fDate").onchange=renderFood;
+document.getElementById("fSearch").oninput=renderFood;
+document.getElementById("fNote").onchange=e=>{S._foodNote=S._foodNote||{};const v=e.target.value.trim();if(v)S._foodNote[fd()]=v;else delete S._foodNote[fd()];save()};
+document.getElementById("fCustom").onclick=()=>{const n=document.getElementById("fcN").value.trim(),kcal=parseFloat(document.getElementById("fcK").value),p=parseFloat(document.getElementById("fcP").value)||0;
+  if(!n||isNaN(kcal)){toast("Give it a name and calories");return}
+  const k="my_"+n.toLowerCase().replace(/[^a-z0-9]+/g,"_");S._myfoods=(S._myfoods||[]).filter(f=>f.k!==k);S._myfoods.unshift({k,n,kcal,p});
+  const d=fd(),A=S._food[d]=S._food[d]||[];A.push({k,n,kcal,p,q:1});foodSync(d);save();
+  ["fcN","fcK","fcP"].forEach(i=>document.getElementById(i).value="");renderFood();toast(`Added + saved "${n}" to My foods`)};
 
 // ---- data tab: daily check-in + weekly report ----
 const SEG={dEnergy:[1,2,3,4,5],dSore:[1,2,3,4,5],dDiet:["on","mostly","off"]};
@@ -932,6 +1016,12 @@ function insights(W,P){
   if(W.sleep!=null){if(W.sleep<7)out.push(`😴 <b>Sleep ${f1(W.sleep)} h average.</b> Under 7 h, you lose more muscle and less fat on a diet, and hunger goes up. Lights out by 10:30 PM.`);else good.push(`😴 Sleep ${f1(W.sleep)} h: good.`);}
   if(W.steps!=null){if(W.steps<8000)out.push(`🚶 <b>Steps ${f0(W.steps)} a day.</b> Aim for 8,000–10,000. A 15-min walk after lunch is about 1,500.`);else good.push(`🚶 Steps ${f0(W.steps)}: good.`);}
   if(W.prot!=null){if(W.prot<135)out.push(`🍗 <b>Protein ${f0(W.prot)} g.</b> Target 145–150 g. Add 2 boiled eggs or a second scoop of whey.`);else good.push(`🍗 Protein ${f0(W.prot)} g: on target.`);}
+  {const fdays=W.days.filter(d=>(S._food[d]||[]).length);
+   if(fdays.length>=3){const kc=avg(fdays.map(d=>foodTot(d).kcal)), per={};fdays.forEach(d=>S._food[d].forEach(x=>{per[x.n]=(per[x.n]||0)+x.kcal*x.q}));
+     const top=Object.entries(per).sort((a,b)=>b[1]-a[1])[0];
+     if(kc>KCAL_T+200)out.push(`🍽️ <b>Food log: ${f0(kc)} kcal a day</b>, ${f0(kc-KCAL_T)} over target. Biggest item this week: <b>${top[0]}</b> (${f0(top[1])} kcal in total). Shrink that one first.`);
+     else if(kc<KCAL_T-350)out.push(`🍽️ <b>Food log: only ${f0(kc)} kcal a day.</b> Too low for 90-min sessions. You'll lose muscle and feel flat. Add ~200 kcal (an extra roti + curd).`);
+     else good.push(`🍽️ Food log: ${f0(kc)} kcal a day, right on target.`);}}
   if(W.dietN>=3&&W.dietOn/W.dietN<0.7)out.push(`🍽️ <b>Diet on plan ${W.dietOn}/${W.dietN} days.</b> Fat loss mostly happens in the kitchen. Find the one meal that keeps going off plan and fix only that.`);
   if(W.w!=null&&P.w!=null){const pct=(W.w-P.w)/P.w*100;
     if(pct<-1)out.push(`⚖️ <b>Weight down ${f1(-pct)}% in a week: too fast.</b> You'll lose muscle. Add ~150 kcal (the banana + half roti back).`);
@@ -1016,6 +1106,9 @@ function weekText(){
     "","Daily: "+W.days.map((d,i)=>{const r=W.D[i];return Object.keys(r).length?`${dl[i]} sleep ${r.sleep??"–"} steps ${r.steps??"–"} prot ${r.prot??"–"} kcal ${r.kcal??"–"} energy ${r.energy??"–"} sore ${r.sore??"–"} diet ${r.diet??"–"}${r.w!=null?" wt "+f1(r.w):""}${S._log[d]?" [trained]":""}`:null}).filter(Boolean).join(" | ")];
   if(W.lifts.length){L.push("","Lifts (best set · vs previous best est. 1RM):");W.lifts.forEach(l=>L.push(`- ${l.n}: ${l.best.kg??"?"} kg × ${l.best.r??"?"}, ${l.sets} sets · ${l.first?"first time":l.chg==null?"–":(l.chg>0?"+":"")+Math.round(l.chg*100)+"%"}`));}
   if(W.sets)L.push("","Sets per muscle (logged/planned): "+Object.keys(planSets()).map(m=>`${MN[m]} ${W.mus[m]||0}/${planSets()[m]}`).join(", "));
+  const food=W.days.map((d,i)=>{const L=S._food[d]||[],n=(S._foodNote||{})[d];if(!L.length&&!n)return null;const t=foodTot(d);
+    return `- ${dl[i]} (${f0(t.kcal)} kcal, ${f0(t.p)} g P): ${L.map(x=>(x.q!==1?x.q+"× ":"")+x.n).join("; ")}${n?` | also: ${n}`:""}`}).filter(Boolean);
+  if(food.length)L.push("","Food log:",...food);
   const notes=W.days.map((d,i)=>W.D[i].note?`${dl[i]}: ${W.D[i].note}`:null).filter(Boolean); if(notes.length)L.push("","Notes: "+notes.join(" | "));
   L.push("","App's suggestions: "+(I.out.map(strip).join(" / ")||"all green"));
   return L.join("\n");
@@ -1029,7 +1122,8 @@ $("csvDaily").onclick=()=>{const ds_=[...new Set([...Object.keys(S._daily),...Ob
     ...ds_.map(d=>{const r=S._daily[d]||{},b=S._body.find(x=>x.d===d)||{};return [d,S._log[d]?1:0,r.sleep,r.steps,r.w??b.w,r.prot,r.kcal,r.water,r.energy,r.sore,r.diet,b.waist,b.shoulders,b.chest,b.arm,r.note]})])};
 $("csvLift").onclick=()=>{const rows=[["date","exercise","set","kg","reps"]];Object.keys(S._lift).forEach(id=>Object.keys(S._lift[id]).forEach(d=>(S._lift[id][d]||[]).forEach((x,i)=>{if(x)rows.push([d,E[id]?E[id].n:id,i+1,x.kg,x.r])})));
   rows.splice(1,rows.length,...rows.slice(1).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0));csvDl("vtaper-lifts.csv",rows)};
-function renderData(){dLoad();renderWeek()}
+document.getElementById("csvFood").onclick=()=>{const rows=[["date","food","servings","kcal","protein_g"]];Object.keys(S._food).sort().forEach(d=>S._food[d].forEach(x=>rows.push([d,x.n,x.q,Math.round(x.kcal*x.q),Math.round(x.p*x.q)])));csvDl("vtaper-food.csv",rows)};
+function renderData(){dLoad();renderWeek();renderBackupNag()}
 
 // ---- update button (home-screen apps on iPhone have no refresh) ----
 document.getElementById("updBtn").onclick=async()=>{
