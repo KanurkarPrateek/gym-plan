@@ -288,12 +288,24 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
     <li>A gym day logs itself when you tick every exercise. Or tap <b>“Log today”</b> at the bottom of the workout.</li>
     <li><b>Sunday</b> is rest. It never breaks your streak.</li>
     <li>Today doesn't break the streak until it's over, so there's always time to train.</li></ul></div>
-  <div class="box"><h3>Weekly check-in (Sunday morning)</h3>
-    <div class="row">
-      <input type="date" id="bDate"><input type="number" step="0.1" id="bW" placeholder="Weight (kg)"><input type="number" step="0.1" id="bWaist" placeholder="Waist at belly button (cm)">
-      <button class="big" id="bAdd" style="padding:6px 14px">Save</button>
+  <div class="box"><h3>Weekly check-in: weight + measurements (Sunday morning)</h3>
+    <p class="sub" style="margin:0">Same time, before food, after the toilet. Tape snug but not squeezing. Only fill what you measured.</p>
+    <div class="dgrid">
+      <label>Date<input type="date" id="bDate"></label>
+      <label>Weight (kg)<input type="number" inputmode="decimal" step="0.1" id="bW" placeholder="64.0"></label>
+      <label>Waist (cm)<input type="number" inputmode="decimal" step="0.1" id="bWaist" placeholder="at belly button"></label>
+      <label>Shoulders (cm)<input type="number" inputmode="decimal" step="0.1" id="bSh" placeholder="widest point"></label>
+      <label>Chest (cm)<input type="number" inputmode="decimal" step="0.1" id="bChest" placeholder="across nipples"></label>
+      <label>Arm, flexed (cm)<input type="number" inputmode="decimal" step="0.1" id="bArm" placeholder="right arm"></label>
     </div>
-    <div id="bList"></div></div>
+    <button class="dbtn pri" id="bAdd" style="width:100%">Save check-in</button>
+    <details style="margin-top:8px"><summary class="sub">How to measure (same way every time)</summary><ul class="ins" style="font-size:14px">
+      <li><b>Waist:</b> around the belly button. Stand relaxed, breathe out normally, don't suck in.</li>
+      <li><b>Shoulders:</b> around both shoulders and the upper chest at the widest point (outside of the shoulder bones), arms relaxed at your sides. Easiest with someone helping, or use a mirror.</li>
+      <li><b>Chest:</b> under the armpits, across the nipples, tape level all the way round. Measure after a normal breath out.</li>
+      <li><b>Arm:</b> right arm, flexed hard, around the biggest part of the biceps. Measure cold (before the gym), never after a pump.</li>
+      <li><b>V-taper ratio = shoulders ÷ waist.</b> Most people are around 1.3. A clear V is 1.45+. The "golden ratio" physique is 1.6. Both sides of the V help: shoulders up, waist down.</li></ul></details>
+    <div id="bList" style="overflow-x:auto"></div></div>
   <div class="box"><h3>Backup</h3>
     Your streak is saved in this browser only. Copy a backup now and then (paste it into Notes/WhatsApp), so you never lose it if you clear your browser or change phones.
     <div class="row"><button class="ghost" id="bkCopy">Copy backup</button><button class="ghost" id="bkLoad">Restore from backup</button></div></div>
@@ -385,12 +397,20 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   </div>
   <div class="box" id="meals"></div>
   <div class="box warn"><h3>Adjust every 2 weeks</h3>
-    Waist not shrinking → cut ~150 kcal (half the nuts in the shake, or 1 roti less at dinner).<br>
-    Weak in the gym → add half a roti or the banana back.</div>
-  <div class="box"><h3>Chicken tips</h3><ul>
-    <li>Mostly breast; thigh 1–2× a week is fine.</li>
-    <li>Sunday prep: marinate 1 kg in curd + ginger-garlic + chilli + tandoori masala, grill/air-fry, keeps 3–4 days.</li>
-    <li>Avoid butter chicken, fried chicken, biryani, restaurant gravy (800+ kcal a plate).</li></ul></div>
+    Waist not shrinking → cut ~150 kcal: drop the peanut butter from the lunch sandwich (use a boiled egg or paneer slice instead), or leave a few spoons of dinner rice.<br>
+    Weak in the gym or weight falling faster than 0.6 kg/week → add 1 more slice of bread at lunch (~70 kcal) or the second tbsp of peanut butter back in the shake.</div>
+  <div class="box"><h3>What changed from your old routine, and why</h3><ul>
+    <li><b>Your old day was ~2,500 kcal and ~125 g protein.</b> That's about maintenance with your training, so fat loss would be very slow. The new day is ~2,050 kcal and ~150 g protein.</li>
+    <li><b>Peanut butter was ~4 tbsp a day</b> (shake + 2 sandwiches) ≈ 380 kcal. Healthy, but the easiest place to save calories. Now 2 level tbsp.</li>
+    <li><b>Nuts halved</b> in the shake: ~80 kcal saved, nothing lost.</li>
+    <li><b>Egg whites</b> instead of extra yolks at lunch: same protein, fewer calories.</li>
+    <li><b>Evening protein snack</b> fills the long gap from lunch to dinner, so you're not starving when you order dinner.</li>
+    <li><b>Dinner is the biggest risk</b>: restaurant chicken rice is often 900–1,100 kcal (oil + big rice portion). The ordering rules below cut ~400 kcal and add protein.</li></ul></div>
+  <div class="box"><h3>Ordering dinner</h3><ul>
+    <li><b>Good orders:</b> chicken burrito bowl (double chicken, half rice, no cheese / sour cream), tandoori or grilled chicken with 2 roti, chicken tikka + dal + 1 roti, grilled chicken rice bowl.</li>
+    <li><b>Avoid most days:</b> chicken fried rice, biryani, butter chicken, anything "creamy", "makhani" or "fried". Each can be 800–1,200 kcal.</li>
+    <li>Ask for <b>"less oil"</b> and <b>"extra chicken"</b> in the delivery note. Most kitchens do it.</li>
+    <li>One free-choice dinner a week (e.g. Saturday) is fine. Just keep the protein high.</li></ul></div>
 </section>
 
 <section id="supps">
@@ -455,7 +475,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   <div class="box"><h3>Outside the gym</h3><ul>
     <li>8,000–10,000 steps a day.</li>
     <li>Lights out by 10:30 PM (7+ hours sleep).</li>
-    <li>Measure waist at belly button every Sunday morning and log it on the Streak tab. Trust the tape more than the scale.</li>
+    <li>Every Sunday morning: weight, waist, shoulders, chest and arm on the Streak tab. Trust the tape more than the scale. Your V-taper ratio (shoulders ÷ waist) is the number that matters most.</li>
     <li>Photos on the first Sunday of every month: front, side, back, same light and spot. In the mirror you won't notice change; in photos you will.</li>
     <li>Creatine can add ~1 kg of water weight early on. That's not fat.</li></ul></div>
 </section>
@@ -485,7 +505,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   <div class="mh"><span>🎵 Gym music <small style="font-weight:400;color:var(--muted)">· screen stays on</small></span><button id="mMin">▼ Hide</button><button id="mStop">✕ Stop</button></div>
 </div>
 <button class="mpill" id="mPill" hidden>🎵 Music ▲</button>
-<footer><b id="appVer">Version 2026-12-10c</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-12-10d</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
@@ -604,16 +624,15 @@ const DAYS = [
     {label:"Upper chest + lats superset: 3 rounds"},["lowfly","3 × 15"],["widepd","3 × 15"],
     {label:"Arms superset: 3 rounds"},["curl","3 × 15"],["pushdown","3 × 15"],
     {label:"Cardio"},["incwalk","20 min"]]},
-  {d:"Sun",name:"Rest",focus:"Recover · measure waist",rest:"Full rest. Measure your waist at the belly button first thing in the morning and log it on the Streak tab. <b>First Sunday of the month:</b> take front, side and back photos (same light, same spot, same time). Prep chicken for the week."},
+  {d:"Sun",name:"Rest",focus:"Recover · measure waist",rest:"Full rest. Weigh in and measure waist, shoulders, chest and arm first thing in the morning, and log them on the Streak tab. <b>First Sunday of the month:</b> take front, side and back photos (same light, same spot, same time). Prep chicken for the week."},
 ];
 
 const MEALS = [
-  ["6:00 AM","Before gym",["1 banana","Pre-workout <b>or</b> black coffee (never both)"],"~100 kcal"],
-  ["8:15 AM","Post-workout shake",["1 scoop whey + 250 ml toned milk","~20 g nuts total: 6 almonds, 4 cashews, 2 walnut halves","Creatine 3–5 g"],"~390 kcal · 34 g P"],
-  ["9:30 AM","Breakfast",["2 whole eggs + 3 whites (bhurji / omelette with veg)","2 slices multigrain bread","1 <b>level</b> tbsp peanut butter (measure it)"],"~425 kcal · 33 g P"],
-  ["1:30 PM","Lunch",["150 g chicken breast (tandoori / grilled / home curry, 1 tsp oil)","2 roti or 1 cup rice","1 bowl dal, sabzi, 1 bowl curd, salad"],"~580 kcal · 45 g P"],
-  ["5:00 PM","Snack",["2 boiled eggs or 30 g roasted chana","1 fruit (apple / guava / orange)"],"~150 kcal · 10 g P"],
-  ["8:30 PM","Dinner (light)",["150 g chicken or 100 g paneer","1–2 roti, sabzi, big salad"],"~450 kcal · 38 g P"],
+  ["6:00 AM","Before gym",["1 banana","Creatine 3–5 g + pre-workout (no coffee on top)"],"~110 kcal"],
+  ["8:15 AM","Post-workout shake (= breakfast)",["300 ml <b>toned</b> milk + 1 scoop whey","1 banana","5 almonds + 5 cashews <i>(was 10 + 10)</i>","1 <b>level</b> tbsp Pintola whey peanut butter <i>(was 2)</i>"],"~575 kcal · 43 g P"],
+  ["1:30 PM","Lunch (office)",["3 whole eggs + 3 egg whites (boiled or omelette) <i>(was 3–4 whole)</i>","<b>1</b> peanut butter sandwich: 2 slices multigrain bread + 1 level tbsp <i>(was 2 sandwiches)</i>","1 fruit or cucumber / carrot sticks"],"~560 kcal · 40 g P"],
+  ["5:00 PM","Evening <i>(new: protein)</i>",["1 cup tea, 1 tsp sugar","+ 150 g Greek yogurt / hung curd, <b>or</b> 2 boiled eggs, <b>or</b> 30 g roasted chana"],"~170 kcal · 15 g P"],
+  ["8:30 PM","Dinner (ordered)",["<b>Burrito bowl</b> (best pick): double chicken, beans, salsa, lettuce, <b>half</b> rice. Skip cheese, sour cream and creamy sauces.","<b>Or chicken rice</b>: grilled / tandoori chicken + plain rice. Not fried rice or biryani. Half the rice, extra chicken.","Add a side salad when you can"],"~650 kcal · 50 g P"],
 ];
 const TAKE = [["💪","<b>Creatine monohydrate</b>: 3–5 g daily, every day, any time. No loading."],["🥛","<b>Whey protein</b>: 1 scoop after training."],["☕","<b>Caffeine</b>: 1 black coffee <i>or</i> pre-workout. Nothing caffeinated after 2 PM."],["☀️","<b>Vitamin D3</b>: get a blood test first, then dose as the doctor suggests (often 1,000–2,000 IU/day)."],["🐟","<b>Omega-3</b> (optional): 1–2 g/day with a meal."]];
 const SKIP = [["🚫","<b>Fat burner pills</b>: stimulant-heavy, poor sleep and heart rate risk, burn maybe 50–100 kcal/day."],["🚫","<b>Green tea extract pills</b>: linked to liver damage at high doses (normal green tea is fine)."],["🚫","<b>L-carnitine, CLA, detox teas, BCAAs</b>: no real benefit when protein is already high."]];
@@ -814,18 +833,30 @@ function stallMsg(L){ // waist not down vs a check-in 14+ days earlier → adjus
   return last.waist<ago.waist?`<div class="box ok" style="margin-top:8px">✅ Waist down ${(ago.waist-last.waist).toFixed(1)} cm in ${Math.round((new Date(last.d)-new Date(ago.d))/864e5)} days. Keep everything the same.</div>`
     :`<div class="box warn" style="margin-top:8px">⚠️ <b>Waist hasn't moved in 2+ weeks.</b> Change ONE thing: add 2,000 steps a day, <i>or</i> cut ~150 kcal (skip the peanut butter). Check again in 2 weeks.</div>`;
 }
+const BF=[["w","Weight","kg",-1],["waist","Waist","cm",-1],["shoulders","Shoulders","cm",1],["chest","Chest","cm",1],["arm","Arm","cm",1]];
+const weekBody=(d0,d6)=>{const o={};S._body.filter(r=>r.d>=d0&&r.d<=d6).sort((a,b)=>a.d<b.d?-1:1).forEach(r=>Object.keys(r).forEach(k=>{if(r[k]!=null)o[k]=r[k]}));return Object.keys(o).length?o:null};
+const vratio=r=>r&&r.shoulders&&r.waist?r.shoulders/r.waist:null;
 function renderBody(){
-  const L=[...S._body].sort((a,b)=>a.d<b.d?-1:1), f=L[0];
-  const diff=(v,b)=>v==null||b==null?"":` <small style="color:${v<=b?"var(--ok)":"var(--accent)"}">(${v-b>0?"+":""}${(v-b).toFixed(1)})</small>`;
-  document.getElementById("bList").innerHTML=L.length?`<table class="btable"><tr><th>Date</th><th>Weight</th><th>Waist</th><th></th></tr>${L.slice().reverse().map(r=>`<tr><td>${r.d}</td><td>${r.w??"–"}${r.w!=null?" kg":""}${diff(r.w,f.w)}</td><td>${r.waist??"–"}${r.waist!=null?" cm":""}${diff(r.waist,f.waist)}</td><td><button class="x" data-d="${r.d}" title="Delete">✕</button></td></tr>`).join("")}</table><p class="sub">Numbers in brackets = change since your first check-in. Waist going down = fat going down, even if weight doesn't move.</p>${stallMsg(L)}`:`<p class="sub">No check-ins yet. Do the first one this Sunday.</p>`;
+  const L=[...S._body].sort((a,b)=>a.d<b.d?-1:1), cols=BF.filter(f=>L.some(r=>r[f[0]]!=null)), hasV=L.some(vratio);
+  const first=k=>{const r=L.find(r=>(k==="v"?vratio(r):r[k])!=null);return r?(k==="v"?vratio(r):r[k]):null};
+  const diff=(v,b,dir,dp=1)=>v==null||b==null||v===b?"":` <small style="color:${(v-b)*dir>0?"var(--ok)":"var(--accent)"}">(${v-b>0?"+":""}${(v-b).toFixed(dp)})</small>`;
+  const cur=k=>{const r=[...L].reverse().find(r=>(k==="v"?vratio(r):r[k])!=null);return r?(k==="v"?vratio(r):r[k]):null};
+  let h="";
+  if(hasV){const v=cur("v"),f0=first("v");h+=`<div class="sgrid" style="grid-template-columns:repeat(2,1fr);margin-top:10px"><div class="sbox big"><b>${v.toFixed(2)}</b><span>V-taper ratio (shoulders ÷ waist)</span></div><div class="sbox"><b>${v>=1.6?"🏆":v>=1.45?"V":"↗"}</b><span>${v>=1.6?"Golden ratio reached":v>=1.45?"Clear V-taper. Next: 1.6":"Goal: 1.45 (clear V), then 1.6"}${f0&&v!==f0?` · <span class="${v>f0?"up":"dn"}">${v>f0?"+":""}${(v-f0).toFixed(2)} since start</span>`:""}</span></div></div>`;}
+  h+=L.length?`<table class="btable"><tr><th>Date</th>${cols.map(f=>`<th>${f[1]}</th>`).join("")}${hasV?"<th>V ratio</th>":""}<th></th></tr>${L.slice().reverse().map(r=>`<tr><td>${r.d.slice(5)}</td>${cols.map(f=>`<td>${r[f[0]]??"–"}${diff(r[f[0]],first(f[0]),f[3])}</td>`).join("")}${hasV?`<td>${vratio(r)?vratio(r).toFixed(2):"–"}${diff(vratio(r),first("v"),1,2)}</td>`:""}<td><button class="x" data-d="${r.d}" title="Delete">✕</button></td></tr>`).join("")}</table>
+    <p class="sub">Brackets = change since your first measurement. Green = the right direction: weight and waist down; shoulders, chest, arm and ratio up. Waist down + shoulders/arms holding or growing = fat gone, muscle kept.</p>${stallMsg(L)}`:`<p class="sub">No check-ins yet. Do the first one this Sunday.</p>`;
+  document.getElementById("bList").innerHTML=h;
   document.querySelectorAll("#bList .x").forEach(b=>b.onclick=()=>{S._body=S._body.filter(r=>r.d!==b.dataset.d);save();renderBody()});
 }
+const BIN={bW:"w",bWaist:"waist",bSh:"shoulders",bChest:"chest",bArm:"arm"};
 document.getElementById("bDate").value=todayS;
 document.getElementById("bAdd").onclick=()=>{
-  const d=document.getElementById("bDate").value||todayS, w=parseFloat(document.getElementById("bW").value), waist=parseFloat(document.getElementById("bWaist").value);
-  if(isNaN(w)&&isNaN(waist)){toast("Enter weight or waist first");return}
-  S._body=S._body.filter(r=>r.d!==d); S._body.push({d,w:isNaN(w)?null:w,waist:isNaN(waist)?null:waist}); save(); renderBody();
-  document.getElementById("bW").value="";document.getElementById("bWaist").value="";toast("Check-in saved ✅");
+  const d=document.getElementById("bDate").value||todayS, r={d};
+  Object.keys(BIN).forEach(k=>{const v=parseFloat(document.getElementById(k).value);r[BIN[k]]=isNaN(v)?null:v});
+  if(Object.keys(BIN).every(k=>r[BIN[k]]==null)){toast("Enter at least one number first");return}
+  const old=S._body.find(x=>x.d===d)||{}; Object.keys(r).forEach(k=>{if(r[k]==null&&old[k]!=null)r[k]=old[k]}); // keep values already saved that day
+  S._body=S._body.filter(x=>x.d!==d); S._body.push(r); save(); renderBody();
+  Object.keys(BIN).forEach(k=>document.getElementById(k).value="");toast("Check-in saved ✅");
 };
 document.getElementById("bkCopy").onclick=()=>{const txt="VTAPER-BACKUP:"+JSON.stringify(S);
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Backup copied. Paste it somewhere safe.")).catch(()=>prompt("Copy this backup:",txt));};
@@ -939,6 +970,10 @@ function renderWeek(){
     <div class="sbox"><b>${f1(W.w)}</b><span>avg weight kg${W.w!=null&&P.w!=null?` <span class="${W.w<=P.w?"up":"dn"}">(${W.w-P.w>0?"+":""}${f1(W.w-P.w)})</span>`:""}</span></div>
     <div class="sbox"><b>${W.waist?f1(W.waist.waist):"–"}</b><span>waist cm${W.waist&&W.waistPrev?` <span class="${W.waist.waist<=W.waistPrev.waist?"up":"dn"}">(${W.waist.waist-W.waistPrev.waist>0?"+":""}${f1(W.waist.waist-W.waistPrev.waist)})</span>`:""}</span></div>
     <div class="sbox"><b>${W.sets}</b><span>sets logged${vchg!=null?` · volume <span class="${vchg>=0?"up":"dn"}">${vchg>0?"+":""}${Math.round(vchg)}%</span>`:""}</span></div></div>`;
+  {const B=[...S._body].sort((a,b)=>a.d<b.d?-1:1), inW=weekBody(W.d0,W.d6), before=B.filter(r=>r.d<W.d0);
+   if(inW&&["shoulders","chest","arm"].some(k=>inW[k]!=null)){const pv=k=>{const r=[...before].reverse().find(r=>(k==="v"?vratio(r):r[k])!=null);return r?(k==="v"?vratio(r):r[k]):null};
+     const cell=(k,lab,dp=1)=>{const v=k==="v"?vratio(inW):inW[k],p=pv(k);return v==null?"":`<div class="sbox"><b>${v.toFixed(dp)}</b><span>${lab}${p!=null&&v!==p?` <span class="${v>p?"up":"dn"}">(${v>p?"+":""}${(v-p).toFixed(dp)})</span>`:""}</span></div>`};
+     h+=`<div class="sgrid" style="margin-top:8px">${cell("v","V-taper ratio",2)}${cell("shoulders","shoulders cm")}${cell("chest","chest cm")}${cell("arm","arm cm")}</div>`;}}
   h+=`<h3 style="margin:16px 0 6px">What to do next week</h3><ul class="ins">${I.out.map(x=>`<li>${x}</li>`).join("")||"<li>✅ <b>All green. Change nothing.</b> This is what progress looks like.</li>"}</ul>`;
   if(I.good.length)h+=`<details><summary class="sub">What went well (${I.good.length})</summary><ul class="ins">${I.good.map(x=>`<li>${x}</li>`).join("")}</ul></details>`;
   h+=`<h3 style="margin:16px 0 6px">Daily habits</h3><div class="charts">
@@ -962,6 +997,7 @@ function weekText(){
     `Gym: ${W.trained}/5${W.sat?" + Saturday pump":""}`,
     `Averages: sleep ${f1(W.sleep)} h · steps ${f0(W.steps)} · protein ${f0(W.prot)} g · calories ${f0(W.kcal)} · water ${f1(W.water)} L · energy ${f1(W.energy)}/5 · soreness ${f1(W.sore)}/5 · diet on plan ${W.dietOn}/${W.dietN} days · ${W.checkins} check-ins`,
     `Weight avg ${f1(W.w)} kg${W.w!=null&&P.w!=null?` (${W.w-P.w>0?"+":""}${f1(W.w-P.w)} vs last week)`:""} · waist ${W.waist?f1(W.waist.waist)+" cm":"–"}${W.waist&&W.waistPrev?` (${W.waist.waist-W.waistPrev.waist>0?"+":""}${f1(W.waist.waist-W.waistPrev.waist)})`:""}`,
+    (()=>{const r=weekBody(W.d0,W.d6);return r&&(r.shoulders||r.chest||r.arm)?`Measurements: shoulders ${r.shoulders??"–"} · chest ${r.chest??"–"} · arm ${r.arm??"–"} · waist ${r.waist??"–"} cm${vratio(r)?` · V ratio ${vratio(r).toFixed(2)}`:""}`:"Measurements: none this week"})(),
     `Training: ${W.sets} sets, ${f0(W.vol)} kg volume${P.vol?` (${W.vol>=P.vol?"+":""}${Math.round((W.vol-P.vol)/P.vol*100)}% vs last week)`:""}`,
     "","Daily: "+W.days.map((d,i)=>{const r=W.D[i];return Object.keys(r).length?`${dl[i]} sleep ${r.sleep??"–"} steps ${r.steps??"–"} prot ${r.prot??"–"} kcal ${r.kcal??"–"} energy ${r.energy??"–"} sore ${r.sore??"–"} diet ${r.diet??"–"}${r.w!=null?" wt "+f1(r.w):""}${S._log[d]?" [trained]":""}`:null}).filter(Boolean).join(" | ")];
   if(W.lifts.length){L.push("","Lifts (best set · vs previous best est. 1RM):");W.lifts.forEach(l=>L.push(`- ${l.n}: ${l.best.kg??"?"} kg × ${l.best.r??"?"}, ${l.sets} sets · ${l.first?"first time":l.chg==null?"–":(l.chg>0?"+":"")+Math.round(l.chg*100)+"%"}`));}
@@ -975,8 +1011,8 @@ $("wkCopy").onclick=()=>{const t=weekText();(navigator.clipboard?navigator.clipb
 function csvDl(name,rows){const esc=v=>v==null?"":/[",\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v;
   const blob=new Blob([rows.map(r=>r.map(esc).join(",")).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 $("csvDaily").onclick=()=>{const ds_=[...new Set([...Object.keys(S._daily),...Object.keys(S._log),...S._body.map(r=>r.d)])].sort();
-  csvDl("vtaper-daily.csv",[["date","trained","sleep_h","steps","weight_kg","protein_g","kcal","water_l","energy","soreness","diet","waist_cm","note"],
-    ...ds_.map(d=>{const r=S._daily[d]||{},b=S._body.find(x=>x.d===d)||{};return [d,S._log[d]?1:0,r.sleep,r.steps,r.w??b.w,r.prot,r.kcal,r.water,r.energy,r.sore,r.diet,b.waist,r.note]})])};
+  csvDl("vtaper-daily.csv",[["date","trained","sleep_h","steps","weight_kg","protein_g","kcal","water_l","energy","soreness","diet","waist_cm","shoulders_cm","chest_cm","arm_cm","note"],
+    ...ds_.map(d=>{const r=S._daily[d]||{},b=S._body.find(x=>x.d===d)||{};return [d,S._log[d]?1:0,r.sleep,r.steps,r.w??b.w,r.prot,r.kcal,r.water,r.energy,r.sore,r.diet,b.waist,b.shoulders,b.chest,b.arm,r.note]})])};
 $("csvLift").onclick=()=>{const rows=[["date","exercise","set","kg","reps"]];Object.keys(S._lift).forEach(id=>Object.keys(S._lift[id]).forEach(d=>(S._lift[id][d]||[]).forEach((x,i)=>{if(x)rows.push([d,E[id]?E[id].n:id,i+1,x.kg,x.r])})));
   rows.splice(1,rows.length,...rows.slice(1).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0));csvDl("vtaper-lifts.csv",rows)};
 function renderData(){dLoad();renderWeek()}
@@ -1140,7 +1176,7 @@ function gymRender(){
     b.innerHTML=`<div style="font-size:72px;margin-top:20px">🎉</div><h2>Workout done!</h2>
       <p class="gset">${G.summary.sets} sets in ${G.summary.mins} min</p>
       <div class="sgrid" style="grid-template-columns:1fr 1fr"><div class="sbox big"><b>${streakNow()}</b><span>day streak 🔥</span></div><div class="sbox"><b>${bestStreak()}</b><span>best streak</span></div></div>
-      <div class="gopt" style="margin-top:12px"><span>🥛 Now: shake + creatine within the hour. Breakfast at 9:30.</span></div>
+      <div class="gopt" style="margin-top:12px"><span>🥛 Now: your shake within the hour. That is your breakfast. Then walk to office.</span></div>
       <button class="gbtn" id="gCheck" style="background:var(--card);color:var(--ink)">📝 Fill today's check-in</button>
       <button class="gbtn ok" id="gClose">Done</button>`;
     gEl("gClose").onclick=gymClose; gEl("gCheck").onclick=()=>{gymClose();goTab("data");renderData();window.scrollTo(0,0)}; return;
