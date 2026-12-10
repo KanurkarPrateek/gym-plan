@@ -566,7 +566,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area
   <div class="mh"><span>🎵 Gym music <small style="font-weight:400;color:var(--muted)">· screen stays on</small></span><button id="mMin">▼ Hide</button><button id="mStop">✕ Stop</button></div>
 </div>
 <button class="mpill" id="mPill" hidden>🎵 Music ▲</button>
-<footer><b id="appVer">Version 2026-12-10i</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
+<footer><b id="appVer">Version 2026-12-10j</b> · Exercise photos: free-exercise-db (public domain). Animations: ExerciseDB (personal use). Not medical advice. Check with a doctor if you have any heart, joint or back issues.</footer>
 
 <script>
 const E = {
@@ -1183,7 +1183,14 @@ function scriptText(){return `/** @OnlyCurrentDoc */
 // V-Taper app → this Google Sheet. Paste this whole file into Extensions → Apps Script.
 const KEY = "${SY.key}"; // your secret key (the app sends it, strangers can't)
 
+// Optional: pressing ▶ Run in the editor runs this one. It only asks for permission and checks the sheet.
+// You don't need it. Deploy → New deployment → Web app is the real step.
+function checkSetup() {
+  Logger.log("✅ Script can reach the sheet: " + SpreadsheetApp.getActiveSpreadsheet().getName() + ". Now do Deploy → New deployment → Web app.");
+}
+
 function doPost(e) {
+  if (!e || !e.postData) return out({ ok: false, error: "doPost runs when the app calls the web app URL, not from the editor. Use Deploy → New deployment." });
   const body = JSON.parse(e.postData.contents);
   if (body.token !== KEY) return out({ ok: false, error: "wrong key" });
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
@@ -1212,6 +1219,7 @@ function doPost(e) {
 }
 
 function doGet(e) {
+  if (!e || !e.parameter) return out({ ok: false, error: "doGet runs from the web app URL, not from the editor." });
   if (e.parameter.token !== KEY) return out({ ok: false, error: "wrong key" });
   if (e.parameter.action === "restore") {
     const b = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("_backup");
